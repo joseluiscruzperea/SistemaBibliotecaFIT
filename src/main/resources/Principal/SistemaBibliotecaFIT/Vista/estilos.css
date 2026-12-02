@@ -1,0 +1,39 @@
+/* Estilos sencillos y visibilidad de filas seleccionadas en tablas */
+
+.root {
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f9;
+}
+
+.barra-titulo {
+    -fx-background-color: #1e293b;
+    -fx-padding: 10 16 10 16;
+}
+
+.panel-caja {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 14;
+}
+
+/* Garantizar visibilidad de filas seleccionadas en TableView y ListView */
+.table-row-cell:selected {
+    -fx-background-color: #2563eb;
+    -fx-text-background-color: #ffffff;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #ffffff;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #ffffff;
+}
+
+.list-cell:filled:selected, .list-cell:filled:selected:focused {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: #ffffff;
+}

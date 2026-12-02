@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Documento de Especificación de Requisitos de Software (SRS) - Sistema Integral de Biblioteca FIT</title>
+    <style>
+        @page {
+            size: letter;
+            margin: 18mm 15mm 18mm 15mm;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #2D3748;
+            line-height: 1.5;
+            background-color: #F7FAFC;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .cover-page {
+            text-align: center;
+            border-bottom: 4px solid #0B2F4C;
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+        .cover-page h1 {
+            color: #0B2F4C;
+            font-size: 24px;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+        }
+        .cover-page h2 {
+            color: #C53030;
+            font-size: 16px;
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+        .cover-page p {
+            color: #4A5568;
+            font-size: 13px;
+            margin: 4px 0;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #0B2F4C;
+            color: white;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+        h2.section-header {
+            background-color: #0B2F4C;
+            color: white;
+            padding: 8px 12px;
+            font-size: 15px;
+            border-radius: 4px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+        h3.sub-header {
+            color: #1A365D;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 4px;
+            font-size: 14px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            font-size: 11.5px;
+        }
+        th, td {
+            border: 1px solid #CBD5E0;
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #EDF2F7;
+            color: #2D3748;
+            font-weight: bold;
+        }
+        .table-cu th {
+            width: 25%;
+            background-color: #E2E8F0;
+        }
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #C53030;
+            color: white;
+            padding: 12px 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-btn:hover {
+            background-color: #9B1C1C;
+        }
+        .code-box {
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            margin-bottom: 15px;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .print-btn {
+                display: none;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨️ Guardar o Imprimir en PDF</button>
+
+<div class="container">
+
+    <div class="cover-page">
+        <h1>Universidad Autónoma de Tamaulipas · Facultad de Ingeniería (FIT)</h1>
+        <h2>Documento de Especificación de Requisitos de Software (SRS)</h2>
+        <p><strong>Proyecto:</strong> Sistema Integral de Biblioteca (Civil · Industrial · Negocios · Dewey)</p>
+        <p><strong>Normativa Base:</strong> Estándar IEEE 830, Metodología Abbott y Patrón MVC en JavaFX / FXML</p>
+        <span class="badge">Código: FIT-SRS-2026-BIB-01 · Versión Definitiva 2.0</span>
+    </div>
+
+    <!-- PARTE I -->
+    <h2 class="section-header">PARTE I: INTRODUCCIÓN A LA DOCUMENTACIÓN SRS (ESTÁNDAR IEEE 830 / PLANTILLA 2026)</h2>
+
+    <h3 class="sub-header">1.1 Propósito del Sistema y Justificación Cognitiva (Tabla 2)</h3>
+    <table>
+        <tr><th style="width: 30%;">Pregunta Guía</th><th style="width: 15%;">Enfoque</th><th>Respuesta en el Contexto del Proyecto FIT</th></tr>
+        <tr>
+            <td><strong>¿Cuál es el problema principal a resolver?</strong></td>
+            <td>Crítico</td>
+            <td>Eliminar inconsistencias de inventario, congelamientos del software previo, duplicidad por registros manuales en papel, pérdida de control en alumnos morosos y cobro inexacto de multas.</td>
+        </tr>
+        <tr>
+            <td><strong>¿Quiénes se beneficiarán directamente?</strong></td>
+            <td>Diseño</td>
+            <td>Auxiliares de mostrador (atención &lt; 1 min con semáforo), Jefatura de biblioteca (auditoría y control de multas), Coordinadores de Civil, Industrial y Negocios (métricas CACEI) y Lectores (renovación solo con matrícula y no adeudo ágil).</td>
+        </tr>
+        <tr>
+            <td><strong>¿Qué objetivos de negocio persigue?</strong></td>
+            <td>Crítico / Diseño</td>
+            <td>Reducir la pérdida de libros en 95%, cobrar multas exactas a $20/día hábil, arqueo de turno foliado y préstamo estricto a 2 días hábiles (viernes a martes).</td>
+        </tr>
+        <tr>
+            <td><strong>¿Qué sucede sin este sistema?</strong></td>
+            <td>Crítico / Diseño</td>
+            <td>Filas de 15 minutos, libros fantasma, alumnos morosos no detectados y retrasos de hasta 3 días hábiles en cartas de no adeudo para titulación.</td>
+        </tr>
+        <tr>
+            <td><strong>¿Qué valor diferencial aporta?</strong></td>
+            <td>Crítico</td>
+            <td>Organización bajo Sistema Decimal Dewey, Tarjetas físicas con Folio Único Consecutivo (`TARJ-XXXX`), equidad en el servicio y control de centro de cómputo por horas.</td>
+        </tr>
+    </table>
+
+    <h3 class="sub-header">1.2 Glosario de Términos del Dominio Bibliotecario (Tabla 4)</h3>
+    <table>
+        <tr><th style="width: 25%;">Término</th><th style="width: 15%;">Pensamiento</th><th>Definición Operativa</th></tr>
+        <tr><td><strong>Sistema Dewey</strong></td><td>Computacional</td><td>Clasificación decimal estándar para organizar el acervo por disciplina (624.15 Geotecnia, 658.5 Industrial, 382 Negocios, 515 Cálculo).</td></tr>
+        <tr><td><strong>Tarjeta de Préstamo</strong></td><td>Computacional</td><td>Tarjeta física de control asignada a cada copia individual con un folio consecutivo único e irrepetible (`TARJ-0001`, `TARJ-0002`...).</td></tr>
+        <tr><td><strong>Plazo de 2 Días Hábiles</strong></td><td>Crítico</td><td>Período reglamentario de préstamo ordinario excluyendo fines de semana (si sale viernes o fin de semana, se devuelve martes).</td></tr>
+        <tr><td><strong>Prórroga con Matrícula</strong></td><td>Diseño</td><td>Renovación por 2 días hábiles tramitada en mostrador únicamente con la matrícula, sin exigir el libro físico. Límite máximo de 2 prórrogas.</td></tr>
+        <tr><td><strong>Regla de Cooldown</strong></td><td>Crítico / Diseño</td><td>Tiempo de enfriamiento de 1 día hábil que debe esperar un alumno tras devolver un libro para poder volver a solicitar el mismo título.</td></tr>
+        <tr><td><strong>Mora ($20.00/Día Hábil)</strong></td><td>Crítico</td><td>Sanción económica acumulativa generada automáticamente por cada día hábil de demora en la devolución de una obra.</td></tr>
+        <tr><td><strong>Lector Actual</strong></td><td>Diseño</td><td>Información expuesta en catálogo que indica la matrícula, nombre y fecha de devolución del alumno que tiene prestada una copia.</td></tr>
+        <tr><td><strong>Carta de No Adeudo</strong></td><td>Crítico</td><td>Certificación oficial con membrete universitario requerida para titulación; bloqueada automáticamente ante adeudos.</td></tr>
+    </table>
+
+    <h3 class="sub-header">1.3 Límites del Sistema: Qué Entra y Qué Sale (Tabla 6)</h3>
+    <table>
+        <tr><th style="width: 50%;">Elementos que Entran al Sistema</th><th style="width: 50%;">Elementos que Salen del Sistema</th></tr>
+        <tr>
+            <td>
+                • Escaneo de matrícula institucional de alumno o docente.<br>
+                • Lectura de tarjeta Dewey o código de barras del libro.<br>
+                • Petición de prórroga con solo la matrícula en mostrador.<br>
+                • Solicitud de acceso a biblioteca: Sala o Cómputo con horas.<br>
+                • Búsqueda por palabras clave o temas recomendados.<br>
+                • Registro de pago en efectivo de multas.<br>
+                • Justificación de condonación autorizada por Jefatura.
+            </td>
+            <td>
+                • Semáforo visual en pantalla (Verde, Rojo, Amarillo).<br>
+                • Comprobante virtual de préstamo con fecha límite.<br>
+                • Alerta de bloqueo por morosidad ($20/día hábil).<br>
+                • Asignación de equipo PC con hora límite de entrega.<br>
+                • Constancia oficial membretada de No Adeudo.<br>
+                • Ticket de corte de caja de turno en archivo de texto plano (.txt).<br>
+                • Métricas de demanda bibliográfica por carrera (CACEI).
+            </td>
+        </tr>
+    </table>
+
+    <h3 class="sub-header">1.4 Reglas de Negocio Oficiales (RN)</h3>
+    <table>
+        <tr><th style="width: 15%;">ID Regla</th><th style="width: 25%;">Nombre</th><th>Enunciado Normativo</th></tr>
+        <tr><td><strong>RN-01</strong></td><td>Cuota por Lector</td><td>Alumnos tienen un límite estricto de hasta 3 libros simultáneos; docentes hasta 5 libros.</td></tr>
+        <tr><td><strong>RN-02</strong></td><td>Plazo de 2 Días Hábiles</td><td>Préstamo a domicilio por 2 días hábiles; fines de semana no cuentan (viernes a martes).</td></tr>
+        <tr><td><strong>RN-03</strong></td><td>Consulta Interna / Sala</td><td>Ejemplares de Reserva y normas técnicas tienen estrictamente prohibida la salida a domicilio.</td></tr>
+        <tr><td><strong>RN-04</strong></td><td>Multa de $20/Día Hábil</td><td>Por cada día hábil de demora se genera una sanción acumulativa de $20.00 pesos.</td></tr>
+        <tr><td><strong>RN-05</strong></td><td>Bloqueo por Adeudo</td><td>Usuarios con multas pendientes quedan inhabilitados de inmediato para nuevos préstamos.</td></tr>
+        <tr><td><strong>RN-06</strong></td><td>Prórrogas Limitadas (Máx 2)</td><td>Hasta 2 prórrogas (+2 días c/u) solicitadas solo con matrícula. La 3ra prórroga está prohibida.</td></tr>
+        <tr><td><strong>RN-07</strong></td><td>Cooldown de 1 Día</td><td>Tras devolver un libro, debe transcurrir al menos 1 día hábil para volver a pedir el mismo título.</td></tr>
+        <tr><td><strong>RN-08</strong></td><td>Tarjeta Dewey Consecutiva</td><td>Cada copia física se identifica con un folio consecutivo irrepetible (`TARJ-XXXX`).</td></tr>
+        <tr><td><strong>RN-09</strong></td><td>Cómputo por Horas</td><td>Las computadoras se asignan por matrícula con tiempo en horas delimitado (1 a 4 horas).</td></tr>
+        <tr><td><strong>RN-10</strong></td><td>Titulación y No Adeudo</td><td>Requisito indispensable de titulación que exige 0 libros prestados y 0 adeudos de multas.</td></tr>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- PARTE II -->
+    <h2 class="section-header">PARTE II: MODELADO DE REQUISITOS Y CASOS DE USO (METODOLOGÍA ABBOTT)</h2>
+
+    <h3 class="sub-header">2.1 Análisis Gramatical de Oraciones de Entrevistas</h3>
+    <table>
+        <tr><th>#</th><th>Oración Analizada</th><th>Sujeto (Actor)</th><th>Acción (Verbo)</th><th>Objeto (Entidad)</th></tr>
+        <tr><td>1</td><td>El Auxiliar escanea la matrícula del estudiante.</td><td>Auxiliar</td><td>escanea</td><td>Matrícula de Usuario</td></tr>
+        <tr><td>2</td><td>El sistema valida el semáforo disciplinario y multas.</td><td>Sistema</td><td>valida</td><td>Estatus y Adeudos</td></tr>
+        <tr><td>3</td><td>El Auxiliar captura el folio de la tarjeta Dewey del libro.</td><td>Auxiliar</td><td>captura</td><td>Tarjeta / Ejemplar</td></tr>
+        <tr><td>4</td><td>El sistema calcula la fecha de entrega en 2 días hábiles.</td><td>Sistema</td><td>calcula</td><td>Plazo (2 Días Hábiles)</td></tr>
+        <tr><td>5</td><td>El Alumno solicita prórroga presentando solo su matrícula.</td><td>Alumno</td><td>solicita</td><td>Prórroga (Sin Libro)</td></tr>
+        <tr><td>6</td><td>El sistema valida que no exceda 2 prórrogas.</td><td>Sistema</td><td>valida</td><td>Límite (Máx 2)</td></tr>
+        <tr><td>7</td><td>El sistema calcula la multa a razón de $20 pesos por día hábil.</td><td>Sistema</td><td>calcula</td><td>Multa de $20/día hábil</td></tr>
+        <tr><td>8</td><td>El sistema activa el cooldown de 1 día hábil para ese título.</td><td>Sistema</td><td>activa</td><td>Enfriamiento (1 Día)</td></tr>
+        <tr><td>9</td><td>El Visitante registra su entrada con matrícula para sala o PC.</td><td>Visitante</td><td>registra</td><td>Acceso a Biblioteca</td></tr>
+        <tr><td>10</td><td>El sistema asigna computadora y horas autorizadas de uso.</td><td>Sistema</td><td>asigna</td><td>PC y Horas Límite</td></tr>
+        <tr><td>11</td><td>El Alumno busca libros por palabras clave y temas sugeridos.</td><td>Alumno</td><td>busca</td><td>Catálogo por Temas</td></tr>
+        <tr><td>12</td><td>El sistema emite la constancia oficial de no adeudo al alumno limpio.</td><td>Sistema</td><td>emite</td><td>Carta de No Adeudo</td></tr>
+    </table>
+
+    <h3 class="sub-header">2.2 Especificación Detallada de Casos de Uso (Plantillas del Capítulo 3)</h3>
+
+    <!-- CU-01 -->
+    <table class="table-cu">
+        <tr><th>Identificador</th><td><strong>CU-01</strong></td></tr>
+        <tr><th>Nombre</th><td><strong>Registrar Préstamo Express con Tarjeta Dewey</strong></td></tr>
+        <tr><th>Actor Principal</th><td>Auxiliar de Mostrador (Mariana Rojas)</td></tr>
+        <tr><th>Objetivo</th><td>Entregar una obra física calculando plazo de 2 días hábiles y asociando la tarjeta Dewey.</td></tr>
+        <tr><th>Descripción</th><td>Escaneo de matrícula y tarjeta Dewey. El sistema valida cuotas, multas, cooldown y consulta interna, fijando fecha de entrega saltando fines de semana (viernes a martes).</td></tr>
+        <tr><th>Precondiciones</th><td>Lector inscrito activo. Ejemplar físico disponible.</td></tr>
+        <tr><th>Postcondiciones</th><td>Inventario actualizado, ejemplar en estado Prestado con referencia a Lector Actual.</td></tr>
+        <tr><th>Prioridad</th><td>Alta (Crítica)</td></tr>
+    </table>
+
+    <!-- CU-06 -->
+    <table class="table-cu">
+        <tr><th>Identificador</th><td><strong>CU-06</strong></td></tr>
+        <tr><th>Nombre</th><td><strong>Aplicar Prórroga de Préstamo (Solo con Matrícula)</strong></td></tr>
+        <tr><th>Actor Principal</th><td>Alumno / Auxiliar de Mostrador</td></tr>
+        <tr><th>Objetivo</th><td>Renovar el préstamo por 2 días hábiles adicionales sin requerir el libro físico.</td></tr>
+        <tr><th>Descripción</th><td>El alumno acude solo con su matrícula. El sistema consulta sus préstamos y valida que `numeroProrrogas < 2`. Suma 2 días hábiles a la fecha límite.</td></tr>
+        <tr><th>Precondiciones</th><td>Préstamo activo vigente (no vencido con mora).</td></tr>
+        <tr><th>Postcondiciones</th><td>Fecha límite actualizada; contador de prórrogas incrementado (máximo 2).</td></tr>
+        <tr><th>Prioridad</th><td>Alta</td></tr>
+    </table>
+
+    <!-- CU-08 -->
+    <table class="table-cu">
+        <tr><th>Identificador</th><td><strong>CU-08</strong></td></tr>
+        <tr><th>Nombre</th><td><strong>Registrar Devolución y Cooldown de 1 Día</strong></td></tr>
+        <tr><th>Actor Principal</th><td>Auxiliar de Mostrador</td></tr>
+        <tr><th>Objetivo</th><td>Reincorporar el ejemplar, tasar mora a $20/día hábil y activar período de enfriamiento.</td></tr>
+        <tr><th>Descripción</th><td>Lectura de tarjeta devuelta. Si hay demora, calcula días hábiles * $20 pesos e inhabilita al deudor. Registra fecha para exigir 1 día de espera para volver a pedirlo.</td></tr>
+        <tr><th>Precondiciones</th><td>Debe existir un préstamo activo para ese ejemplar.</td></tr>
+        <tr><th>Postcondiciones</th><td>Libro en estantería (Disponible o En Reparación) y cooldown registrado.</td></tr>
+        <tr><th>Prioridad</th><td>Alta</td></tr>
+    </table>
+
+    <!-- CU-13 -->
+    <table class="table-cu">
+        <tr><th>Identificador</th><td><strong>CU-13</strong></td></tr>
+        <tr><th>Nombre</th><td><strong>Registrar Entrada y Centro de Cómputo</strong></td></tr>
+        <tr><th>Actor Principal</th><td>Visitante / Auxiliar</td></tr>
+        <tr><th>Objetivo</th><td>Registrar la asistencia con matrícula y asignar computadoras con horas de servicio.</td></tr>
+        <tr><th>Descripción</th><td>Captura de matrícula. Si solicita PC, se asigna equipo (`PC-01` a `15`) y tiempo en horas (1 a 4 horas), fijando horario límite de entrega.</td></tr>
+        <tr><th>Precondiciones</th><td>Matrícula válida en el sistema.</td></tr>
+        <tr><th>Postcondiciones</th><td>Sesión de cómputo activa con hora límite calculada.</td></tr>
+        <tr><th>Prioridad</th><td>Media-Alta</td></tr>
+    </table>
+
+    <!-- CU-16 -->
+    <table class="table-cu">
+        <tr><th>Identificador</th><td><strong>CU-16</strong></td></tr>
+        <tr><th>Nombre</th><td><strong>Generar Carta Oficial de No Adeudo para Titulación</strong></td></tr>
+        <tr><th>Actor Principal</th><td>Jefa de Biblioteca / Administrativo</td></tr>
+        <tr><th>Objetivo</th><td>Auditar solvencia y emitir constancia membretada indispensable para titulación.</td></tr>
+        <tr><th>Descripción</th><td>Valida 0 libros prestados y $0 de multas. Si cumple, expide constancia oficial; si debe, bloquea e imprime reporte de deudas.</td></tr>
+        <tr><th>Precondiciones</th><td>Alumno registrado en la FIT.</td></tr>
+        <tr><th>Postcondiciones</th><td>Comprobante oficial expedido con firmas de Jefatura.</td></tr>
+        <tr><th>Prioridad</th><td>Alta</td></tr>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h3 class="sub-header">2.3 Requisitos Funcionales (RF) y Trazabilidad con Casos de Uso</h3>
+    <table>
+        <tr><th style="width: 12%;">ID RF</th><th style="width: 28%;">Nombre Requisito Funcional</th><th style="width: 40%;">Descripción</th><th style="width: 20%;">Caso de Uso</th></tr>
+        <tr><td><strong>RF-01</strong></td><td>Lectura Rápida y Semáforo</td><td>Semáforo visual verde/rojo tras capturar matrícula de credencial.</td><td>CU-01</td></tr>
+        <tr><td><strong>RF-02</strong></td><td>Plazo de 2 Días Hábiles</td><td>Fecha calculada a 2 días hábiles omitiendo fines de semana (viernes a martes).</td><td>CU-01, CU-04</td></tr>
+        <tr><td><strong>RF-03</strong></td><td>Cuotas 3 y 5 Libros</td><td>Control de límite máximo de libros por tipo de usuario.</td><td>CU-02</td></tr>
+        <tr><td><strong>RF-04</strong></td><td>Restricción Consulta Interna</td><td>Prohíbe salida a domicilio de libros de reserva o normas.</td><td>CU-03</td></tr>
+        <tr><td><strong>RF-05</strong></td><td>Bloqueo por Morosidad</td><td>Bloqueo inmediato de cuenta si hay multas pendientes de pago.</td><td>CU-02</td></tr>
+        <tr><td><strong>RF-06</strong></td><td>Prórrogas Solo Matrícula</td><td>Renovación tramitada en ventanilla sin requerir el libro físico.</td><td>CU-06</td></tr>
+        <tr><td><strong>RF-07</strong></td><td>Límite Máximo 2 Prórrogas</td><td>Control de hasta 2 prórrogas (+2 días c/u); prohíbe una tercera.</td><td>CU-07</td></tr>
+        <tr><td><strong>RF-08</strong></td><td>Reversión Deshacer Último</td><td>Botón para anular el último préstamo registrado por error en un clic.</td><td>CU-05</td></tr>
+        <tr><td><strong>RF-09</strong></td><td>Multa de $20/Día Hábil</td><td>Cálculo automático de mora a $20.00 pesos por día hábil de demora.</td><td>CU-08, CU-09</td></tr>
+        <tr><td><strong>RF-10</strong></td><td>Cooldown de 1 Día Hábil</td><td>Exige transcurrir 1 día hábil para volver a pedir el mismo título devuelto.</td><td>CU-10, CU-02</td></tr>
+        <tr><td><strong>RF-11</strong></td><td>Estado En Reparación</td><td>Permite catalogar libros devueltos con deterioro físico para taller.</td><td>CU-08</td></tr>
+        <tr><td><strong>RF-12</strong></td><td>Cobro en Mostrador</td><td>Registro de pago de multas en efectivo y liberación de la cuenta.</td><td>CU-11</td></tr>
+        <tr><td><strong>RF-13</strong></td><td>Condonación Jefatura</td><td>Permiso exclusivo de Jefatura para exentar multas con justificación.</td><td>CU-12</td></tr>
+        <tr><td><strong>RF-14</strong></td><td>Recepción con Matrícula</td><td>Registro de asistencia de usuarios para sala o centro de cómputo.</td><td>CU-13</td></tr>
+        <tr><td><strong>RF-15</strong></td><td>Asignación PC por Horas</td><td>Asignación de equipos (`PC-01` a `15`) y horario límite en horas.</td><td>CU-13, CU-14</td></tr>
+        <tr><td><strong>RF-16</strong></td><td>Catálogo Dewey y Tarjetas</td><td>Organización Dewey y tarjetas con folio consecutivo único (`TARJ-XXXX`).</td><td>CU-15</td></tr>
+        <tr><td><strong>RF-17</strong></td><td>Visualización Lector Actual</td><td>Muestra quién tiene prestada la copia y su fecha de devolución.</td><td>CU-15</td></tr>
+        <tr><td><strong>RF-18</strong></td><td>Palabras Clave y Temas</td><td>Buscador libre y selector de temas sugeridos por la facultad.</td><td>CU-15</td></tr>
+        <tr><td><strong>RF-19</strong></td><td>Carta de No Adeudo Titulación</td><td>Constancia membretada de no adeudo para egresados solventes.</td><td>CU-16</td></tr>
+        <tr><td><strong>RF-20</strong></td><td>Corte de Turno Foliado</td><td>Arqueo de multas cobradas en efectivo exportable a archivo .txt.</td><td>CU-17</td></tr>
+    </table>
+
+    <h3 class="sub-header">2.4 Especificación Textual PlantUML del Modelo de Casos de Uso</h3>
+    <div class="code-box">@startuml
+skinparam actorStyle awesome
+left to right direction
+
+actor "Auxiliar de Mostrador" as Aux
+actor "Administrativo" as Adm
+actor "Jefa de Biblioteca" as Jef
+actor "Coordinador Académico" as Coord
+actor "Lector / Alumno" as Lec
+actor "Visitante" as Vis
+
+rectangle "Sistema Integral de Biblioteca (FIT - UAT)" {
+    usecase "CU-01 Registrar Préstamo con Tarjeta Dewey" as CU01
+    usecase "CU-02 Validar Reglas de Préstamo" as CU02
+    usecase "CU-03 Verificar Consulta Interna" as CU03
+    usecase "CU-04 Calcular Vencimiento Hábil (2 Días)" as CU04
+    usecase "CU-05 Deshacer Último Préstamo" as CU05
+    usecase "CU-06 Aplicar Prórroga (Solo Matrícula)" as CU06
+    usecase "CU-07 Validar Límite 2 Prórrogas" as CU07
+    usecase "CU-08 Registrar Devolución" as CU08
+    usecase "CU-09 Calcular Multa por Mora ($20/día)" as CU09
+    usecase "CU-10 Activar Cooldown de 1 Día" as CU10
+    usecase "CU-11 Cobrar Multa en Caja" as CU11
+    usecase "CU-12 Condonar Multa (Jefatura)" as CU12
+    usecase "CU-13 Registrar Entrada y Cómputo" as CU13
+    usecase "CU-14 Finalizar Sesión Cómputo" as CU14
+    usecase "CU-15 Consultar Catálogo Dewey y Temas" as CU15
+    usecase "CU-16 Generar Carta de No Adeudo" as CU16
+    usecase "CU-17 Emitir Corte de Caja de Turno" as CU17
+    usecase "CU-18 Consultar Métricas CACEI" as CU18
+
+    CU01 ..> CU02 : <<include>>
+    CU01 ..> CU03 : <<include>>
+    CU01 ..> CU04 : <<include>>
+    CU05 ..> CU01 : <<extend>>
+    CU06 ..> CU07 : <<include>>
+    CU06 ..> CU04 : <<include>>
+    CU08 ..> CU09 : <<include>>
+    CU08 ..> CU10 : <<include>>
+    CU14 ..> CU13 : <<extend>>
+}
+
+Aux --> CU01
+Aux --> CU06
+Aux --> CU08
+Aux --> CU11
+Aux --> CU17
+Aux --> CU13
+Vis --> CU13
+Adm --> CU08
+Adm --> CU15
+Jef --> CU12
+Jef --> CU16
+Jef --> CU17
+Jef --> CU18
+Coord --> CU15
+Coord --> CU18
+Lec --> CU06
+Lec --> CU15
+Lec --> CU16
+@enduml</div>
+
+    <div class="page-break"></div>
+
+    <!-- PARTE III -->
+    <h2 class="section-header">PARTE III: VINCULACIÓN CON LA ARQUITECTURA MVC EN JAVAFX Y FXML</h2>
+
+    <p>El proyecto desarrollado en <strong>Eclipse IDE</strong> (localizado en <code>SistemaBibliotecaFIT/</code>) materializa cada sección del SRS bajo una arquitectura desacoplada:</p>
+
+    <table>
+        <tr><th style="width: 25%;">Capa del Patrón MVC</th><th style="width: 35%;">Componente en Código</th><th style="width: 40%;">Requerimiento Satisfecho del SRS</th></tr>
+        <tr>
+            <td><strong>MODELO (M)</strong></td>
+            <td>
+                <code>Usuario.java</code><br>
+                <code>Libro.java</code><br>
+                <code>Ejemplar.java</code><br>
+                <code>Prestamo.java</code><br>
+                <code>Multa.java</code><br>
+                <code>RegistroAcceso.java</code><br>
+                <code>CorteCaja.java</code>
+            </td>
+            <td>
+                • Control de cuotas (RN-01), morosidad (RN-05) y semáforo.<br>
+                • Clasificación Dewey, ISBN y palabras clave temáticas (RN-08, RF-18).<br>
+                • Folio único consecutivo `TARJ-XXXX` y referencia a Lector Actual.<br>
+                • Plazo de 2 días hábiles y contador de hasta 2 prórrogas.<br>
+                • Tarifa de multa fijada en $20.00 pesos por día hábil de retraso.<br>
+                • Sesiones de cómputo por horas (`PC-01` a `15`) y salas.<br>
+                • Arqueo foliado y ticket de balance de turno exportable.
+            </td>
+        </tr>
+        <tr>
+            <td><strong>SERVICIO (Lógica)</strong></td>
+            <td>
+                <code>BibliotecaService.java</code><br>
+                <code>ResultadoValidacion.java</code><br>
+                <code>DatosIniciales.java</code>
+            </td>
+            <td>
+                • Algoritmo de cálculo de 2 días hábiles excluyendo fines de semana.<br>
+                • Control de enfriamiento (Cooldown de 1 día) mediante hash map.<br>
+                • Prórroga autorizada solo con matrícula (máximo 2 prórrogas).<br>
+                • Carga de acervo para Civil, Industrial, Negocios y casos de prueba.
+            </td>
+        </tr>
+        <tr>
+            <td><strong>CONTROLADOR (C)</strong></td>
+            <td><code>MainController.java</code></td>
+            <td>
+                • Inyección declarativa de controles `@FXML`.<br>
+                • Eventos de teclado (Enter para procesar, Esc para limpiar).<br>
+                • Binding reactivo con <code>TableView</code> y <code>ObservableList</code>.<br>
+                • Gestión de alertas y validaciones visuales.
+            </td>
+        </tr>
+        <tr>
+            <td><strong>VISTA (V)</strong></td>
+            <td>
+                <code>MainView.fxml</code><br>
+                <code>styles.css</code><br>
+                <code>MainApp.java</code>
+            </td>
+            <td>
+                • Interfaz con 7 pestañas organizadas por proceso de negocio.<br>
+                • Estilos CSS con colores institucionales UAT y semáforos verde/rojo.<br>
+                • Cargador multi-ruta en cascada a prueba de fallos para Eclipse.
+            </td>
+        </tr>
+    </table>
+
+    <div style="text-align: center; margin-top: 30px; border-top: 1px solid #CBD5E0; padding-top: 15px; color: #718096; font-size: 11px;">
+        Documento oficial de Especificación de Requisitos de Software · Facultad de Ingeniería (FIT - UAT) · 2026
+    </div>
+
+</div>
+
+</body>
+</html>
