@@ -14,18 +14,24 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="720.0" prefWidth="1150.0"
+<BorderPane prefHeight="740.0" prefWidth="1180.0"
             fx:controller="Principal.SistemaBibliotecaFIT.Controlador.Cvista"
             xmlns="http://javafx.com/javafx/13"
             xmlns:fx="http://javafx.com/fxml/1">
 
-    <!-- BARRA SUPERIOR -->
+    <!-- BARRA SUPERIOR MODERNA -->
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="barra-titulo">
+        <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="barra-titulo">
             <children>
-                <Label text="Sistema de Apartado y Biblioteca — Facultad de Ingeniería (FIT · UAT)" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;" />
+                <Label text="📚" style="-fx-font-size: 22px;" />
+                <VBox spacing="2.0">
+                    <children>
+                        <Label text="BiblioFIT · Sistema Integral de Apartado y Biblioteca" styleClass="titulo-app" />
+                        <Label text="Universidad Autónoma de Tamaulipas · Facultad de Ingeniería (FIT)" styleClass="subtitulo-app" />
+                    </children>
+                </VBox>
                 <Region HBox.hgrow="ALWAYS" />
-                <Label fx:id="lblEstadoBD" text="Conectado a Base de Datos SQL (BibliotecaFIT)" style="-fx-text-fill: #86efac; -fx-font-weight: bold;" />
+                <Label fx:id="lblEstadoBD" text="● Conectado a SQL (BibliotecaFIT)" styleClass="badge-bd" />
             </children>
         </HBox>
     </top>
@@ -35,80 +41,112 @@
         <StackPane>
             <children>
 
-                <!-- 1. PANTALLA DE INICIO (SELECCIÓN DE MÓDULO) -->
-                <VBox fx:id="paneInicio" alignment="CENTER" spacing="22.0" style="-fx-padding: 35;">
+                <!-- 1. PANTALLA DE INICIO (DASHBOARD MODERNO DE MÓDULOS) -->
+                <VBox fx:id="paneInicio" alignment="CENTER" spacing="24.0" style="-fx-padding: 32;">
                     <children>
-                        <Label text="Sistema Integral de Apartado y Control Bibliotecario FIT" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
-                        <Label text="Seleccione el módulo que desea utilizar:" style="-fx-font-size: 14px;" />
-
-                        <HBox alignment="CENTER" spacing="20.0">
+                        <VBox alignment="CENTER" spacing="6.0">
                             <children>
-                                <VBox alignment="CENTER" prefWidth="250.0" spacing="12.0" styleClass="panel-caja">
+                                <Label text="Panel Principal de Gestión Bibliotecaria" styleClass="titulo-pagina" />
+                                <Label text="Seleccione el módulo operativo que desea abrir para atender en ventanilla o consultar el acervo" styleClass="subtitulo-pagina" />
+                            </children>
+                        </VBox>
+
+                        <HBox alignment="CENTER" spacing="22.0">
+                            <children>
+                                <VBox alignment="TOP_LEFT" prefWidth="290.0" spacing="12.0" styleClass="card-modulo">
                                     <children>
-                                        <Label text="1. Catálogo y Apartado" style="-fx-font-size: 17px; -fx-font-weight: bold;" />
-                                        <Label text="Consulta de libros por carrera, clasificación Dewey, palabras clave y selección para apartado." wrapText="true" />
-                                        <Button fx:id="btnIrCatalogo" text="Abrir Catálogo de Libros" prefWidth="210.0" />
+                                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                            <children>
+                                                <Label text="📖" styleClass="icono-pill-indigo" />
+                                                <Label text="Catálogo y Apartado" styleClass="card-titulo" />
+                                            </children>
+                                        </HBox>
+                                        <Label text="Consulta de libros por carrera, clasificación Dewey, palabras clave y selección rápida para apartado." wrapText="true" styleClass="card-desc" VBox.vgrow="ALWAYS" />
+                                        <Button fx:id="btnIrCatalogo" text="Abrir Catálogo de Libros" maxWidth="Infinity" styleClass="btn-primario" />
                                     </children>
                                 </VBox>
 
-                                <VBox alignment="CENTER" prefWidth="250.0" spacing="12.0" styleClass="panel-caja">
+                                <VBox alignment="TOP_LEFT" prefWidth="290.0" spacing="12.0" styleClass="card-modulo">
                                     <children>
-                                        <Label text="2. Préstamos y Prórrogas" style="-fx-font-size: 17px; -fx-font-weight: bold;" />
-                                        <Label text="Registro de apartados y préstamos a 2 días hábiles, semáforo de usuario y prórrogas con matrícula." wrapText="true" />
-                                        <Button fx:id="btnIrPrestamos" text="Ventanilla de Préstamos" prefWidth="210.0" />
+                                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                            <children>
+                                                <Label text="⚡" styleClass="icono-pill-verde" />
+                                                <Label text="Préstamos y Prórrogas" styleClass="card-titulo" />
+                                            </children>
+                                        </HBox>
+                                        <Label text="Registro de apartados y préstamos a 2 días hábiles, semáforo de lector y prórrogas solo con matrícula." wrapText="true" styleClass="card-desc" VBox.vgrow="ALWAYS" />
+                                        <Button fx:id="btnIrPrestamos" text="Ventanilla de Préstamos" maxWidth="Infinity" styleClass="btn-exito" />
                                     </children>
                                 </VBox>
 
-                                <VBox alignment="CENTER" prefWidth="250.0" spacing="12.0" styleClass="panel-caja">
+                                <VBox alignment="TOP_LEFT" prefWidth="290.0" spacing="12.0" styleClass="card-modulo">
                                     <children>
-                                        <Label text="3. Devoluciones y Multas" style="-fx-font-size: 17px; -fx-font-weight: bold;" />
-                                        <Label text="Recepción de libros, cálculo automático de multas ($20/día hábil), cobro en caja y corte de turno." wrapText="true" />
-                                        <Button fx:id="btnIrDevoluciones" text="Devoluciones y Caja" prefWidth="210.0" />
+                                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                            <children>
+                                                <Label text="💵" styleClass="icono-pill-ambar" />
+                                                <Label text="Devoluciones y Multas" styleClass="card-titulo" />
+                                            </children>
+                                        </HBox>
+                                        <Label text="Recepción de libros, cálculo automático de multas ($20/día hábil), cobro en caja y corte de turno." wrapText="true" styleClass="card-desc" VBox.vgrow="ALWAYS" />
+                                        <Button fx:id="btnIrDevoluciones" text="Devoluciones y Caja" maxWidth="Infinity" styleClass="btn-alerta" />
                                     </children>
                                 </VBox>
                             </children>
                         </HBox>
 
-                        <HBox alignment="CENTER" spacing="20.0">
+                        <HBox alignment="CENTER" spacing="22.0">
                             <children>
-                                <VBox alignment="CENTER" prefWidth="250.0" spacing="12.0" styleClass="panel-caja">
+                                <VBox alignment="TOP_LEFT" prefWidth="290.0" spacing="12.0" styleClass="card-modulo">
                                     <children>
-                                        <Label text="4. Sala y Cómputo" style="-fx-font-size: 17px; -fx-font-weight: bold;" />
-                                        <Label text="Registro de entrada a biblioteca con matrícula para consulta en sala o asignación de PC por horas." wrapText="true" />
-                                        <Button fx:id="btnIrAccesos" text="Recepción y Cómputo" prefWidth="210.0" />
+                                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                            <children>
+                                                <Label text="💻" styleClass="icono-pill-cian" />
+                                                <Label text="Sala y Cómputo" styleClass="card-titulo" />
+                                            </children>
+                                        </HBox>
+                                        <Label text="Registro de entrada a biblioteca con matrícula para consulta en sala o asignación de PC por horas." wrapText="true" styleClass="card-desc" VBox.vgrow="ALWAYS" />
+                                        <Button fx:id="btnIrAccesos" text="Recepción y Cómputo" maxWidth="Infinity" styleClass="btn-info" />
                                     </children>
                                 </VBox>
 
-                                <VBox alignment="CENTER" prefWidth="250.0" spacing="12.0" styleClass="panel-caja">
+                                <VBox alignment="TOP_LEFT" prefWidth="290.0" spacing="12.0" styleClass="card-modulo">
                                     <children>
-                                        <Label text="5. Lectores y Reportes" style="-fx-font-size: 17px; -fx-font-weight: bold;" />
-                                        <Label text="Padrón de alumnos y docentes, Constancia de No Adeudo para titulación y estadísticas por carrera." wrapText="true" />
-                                        <Button fx:id="btnIrUsuarios" text="Lectores y No Adeudo" prefWidth="210.0" />
+                                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                            <children>
+                                                <Label text="🎓" styleClass="icono-pill-violeta" />
+                                                <Label text="Lectores y Reportes" styleClass="card-titulo" />
+                                            </children>
+                                        </HBox>
+                                        <Label text="Padrón de alumnos y docentes, Constancia Oficial de No Adeudo para titulación y estadísticas CACEI." wrapText="true" styleClass="card-desc" VBox.vgrow="ALWAYS" />
+                                        <Button fx:id="btnIrUsuarios" text="Lectores y No Adeudo" maxWidth="Infinity" styleClass="btn-violeta" />
                                     </children>
                                 </VBox>
                             </children>
                         </HBox>
+
+                        <Label text="Normativa FIT vigente: Plazo base 2 días hábiles (sin fines de semana) · Máximo 2 prórrogas · Multa $20.00 MXN por día hábil" styleClass="banner-reglas" />
                     </children>
                 </VBox>
 
                 <!-- 2. PANEL DE CATÁLOGO Y APARTADO DE LIBROS -->
-                <VBox fx:id="paneCatalogo" spacing="10.0" style="-fx-padding: 16;" visible="false" managed="false">
+                <VBox fx:id="paneCatalogo" spacing="12.0" style="-fx-padding: 18;" visible="false" managed="false">
                     <children>
                         <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="panel-caja">
                             <children>
-                                <Button fx:id="btnVolverCatalogo" text="← Inicio" />
-                                <Label text="Catálogo Bibliográfico" style="-fx-font-size: 15px; -fx-font-weight: bold;" />
-                                <Label text="Carrera:" />
+                                <Button fx:id="btnVolverCatalogo" text="← Inicio" styleClass="btn-volver" />
+                                <Label text="📖 Catálogo Bibliográfico" styleClass="titulo-seccion" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label text="Carrera:" styleClass="etiqueta-campo" />
                                 <ComboBox fx:id="CcarreraFiltro" prefWidth="190.0" />
-                                <Label text="Ordenar:" />
-                                <ComboBox fx:id="CordenarLibros" prefWidth="150.0" />
-                                <TextField fx:id="txtBuscarLibro" prefWidth="180.0" promptText="Título, autor, Dewey..." />
-                                <Button fx:id="btnBuscarLibro" text="Buscar" />
-                                <Button fx:id="btnApartarSeleccionado" text="Apartar Seleccionado ➔" style="-fx-font-weight: bold;" />
+                                <Label text="Ordenar:" styleClass="etiqueta-campo" />
+                                <ComboBox fx:id="CordenarLibros" prefWidth="135.0" />
+                                <TextField fx:id="txtBuscarLibro" prefWidth="180.0" promptText="🔍 Título, autor, Dewey..." />
+                                <Button fx:id="btnBuscarLibro" text="Buscar" styleClass="btn-primario" />
+                                <Button fx:id="btnApartarSeleccionado" text="Apartar Seleccionado ➔" styleClass="btn-exito" />
                             </children>
                         </HBox>
 
-                        <Label text="Acervo de Libros en Base de Datos SQL (Seleccione un ejemplar para ver detalle o apartarlo):" style="-fx-font-weight: bold;" />
+                        <Label text="Acervo de Libros en Base de Datos SQL (Seleccione un ejemplar para ver su ficha técnica o apartarlo):" styleClass="etiqueta-campo" />
                         <TableView fx:id="Tlibros" VBox.vgrow="ALWAYS">
                             <columns>
                                 <TableColumn fx:id="colFolioTarjeta" text="Tarjeta Dewey" prefWidth="100.0" />
@@ -126,38 +164,38 @@
                             </columnResizePolicy>
                         </TableView>
 
-                        <Label text="Ficha Técnica del Ejemplar Seleccionado:" style="-fx-font-weight: bold;" />
+                        <Label text="Ficha Técnica del Ejemplar Seleccionado:" styleClass="etiqueta-campo" />
                         <TextArea fx:id="txtDetalleLibro" editable="false" wrapText="true" prefHeight="95.0" />
                     </children>
                 </VBox>
 
                 <!-- 3. PANEL DE VENTANILLA DE PRÉSTAMOS Y PRÓRROGAS -->
-                <VBox fx:id="panePrestamos" spacing="10.0" style="-fx-padding: 16;" visible="false" managed="false">
+                <VBox fx:id="panePrestamos" spacing="12.0" style="-fx-padding: 18;" visible="false" managed="false">
                     <children>
                         <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="panel-caja">
                             <children>
-                                <Button fx:id="btnVolverPrestamos" text="← Inicio" />
-                                <Label text="Matrícula:" style="-fx-font-weight: bold;" />
+                                <Button fx:id="btnVolverPrestamos" text="← Inicio" styleClass="btn-volver" />
+                                <Label text="Matrícula:" styleClass="etiqueta-campo" />
                                 <TextField fx:id="txtMatriculaPrestamo" prefWidth="110.0" promptText="Ej. 2021001" />
-                                <Button fx:id="btnValidarUsuario" text="Validar Lector" />
-                                <Label text="Tarjeta Dewey / Código:" style="-fx-font-weight: bold;" />
+                                <Button fx:id="btnValidarUsuario" text="Validar Lector" styleClass="btn-info" />
+                                <Label text="Tarjeta / Código:" styleClass="etiqueta-campo" />
                                 <TextField fx:id="txtCodigoLibroPrestamo" prefWidth="115.0" promptText="Ej. TARJ-0002" />
-                                <Button fx:id="btnRegistrarPrestamo" text="Registrar Apartado / Préstamo" style="-fx-font-weight: bold;" />
-                                <Button fx:id="btnAplicarProrroga" text="Prórroga (+2 Días)" />
-                                <Button fx:id="btnDeshacerPrestamo" text="Eliminar / Cancelar" />
+                                <Button fx:id="btnRegistrarPrestamo" text="✔ Registrar Préstamo" styleClass="btn-exito" />
+                                <Button fx:id="btnAplicarProrroga" text="+2 Días Prórroga" styleClass="btn-primario" />
+                                <Button fx:id="btnDeshacerPrestamo" text="Cancelar / Eliminar" styleClass="btn-peligro" />
                             </children>
                         </HBox>
 
-                        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="panel-caja">
+                        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="panel-semaforo">
                             <children>
-                                <Label fx:id="lblSemaforoUsuario" text="SEMÁFORO DE LECTOR: Ingrese una matrícula y presione Validar Lector." style="-fx-font-weight: bold; -fx-text-fill: #1d4ed8;" />
+                                <Label fx:id="lblSemaforoUsuario" text="SEMÁFORO DE LECTOR: Ingrese una matrícula y presione Validar Lector." style="-fx-font-weight: bold; -fx-text-fill: #1e40af;" />
                                 <Region HBox.hgrow="ALWAYS" />
-                                <Label text="Ordenar Préstamos:" />
-                                <ComboBox fx:id="CordenarPrestamos" prefWidth="170.0" />
+                                <Label text="Ordenar Préstamos:" styleClass="etiqueta-campo" />
+                                <ComboBox fx:id="CordenarPrestamos" prefWidth="165.0" />
                             </children>
                         </HBox>
 
-                        <Label text="Préstamos y Apartados Registrados en Base de Datos SQL (Plazo: 2 días hábiles | Máx. 2 prórrogas):" style="-fx-font-weight: bold;" />
+                        <Label text="Préstamos y Apartados Registrados en Base de Datos SQL (Plazo: 2 días hábiles | Máx. 2 prórrogas):" styleClass="etiqueta-campo" />
                         <TableView fx:id="Tprestamos" VBox.vgrow="ALWAYS">
                             <columns>
                                 <TableColumn fx:id="colIdPrestamo" text="Folio" prefWidth="110.0" />
@@ -175,29 +213,29 @@
                             </columnResizePolicy>
                         </TableView>
 
-                        <Label text="Comprobante de Apartado / Préstamo Seleccionado:" style="-fx-font-weight: bold;" />
-                        <TextArea fx:id="txtTicketPrestamo" editable="false" wrapText="true" prefHeight="135.0" />
+                        <Label text="Comprobante de Apartado / Préstamo Seleccionado:" styleClass="etiqueta-campo" />
+                        <TextArea fx:id="txtTicketPrestamo" editable="false" wrapText="true" prefHeight="135.0" styleClass="area-ticket" />
                     </children>
                 </VBox>
 
                 <!-- 4. PANEL DE DEVOLUCIONES, MULTAS Y CORTE DE CAJA -->
-                <VBox fx:id="paneDevoluciones" spacing="10.0" style="-fx-padding: 16;" visible="false" managed="false">
+                <VBox fx:id="paneDevoluciones" spacing="12.0" style="-fx-padding: 18;" visible="false" managed="false">
                     <children>
                         <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="panel-caja">
                             <children>
-                                <Button fx:id="btnVolverDevoluciones" text="← Inicio" />
-                                <Label text="Tarjeta Dewey a Devolver:" style="-fx-font-weight: bold;" />
+                                <Button fx:id="btnVolverDevoluciones" text="← Inicio" styleClass="btn-volver" />
+                                <Label text="Tarjeta Dewey:" styleClass="etiqueta-campo" />
                                 <TextField fx:id="txtTarjetaDevolucion" prefWidth="115.0" promptText="Ej. TARJ-0001" />
-                                <Label text="Días Hábiles de Retraso:" style="-fx-font-weight: bold;" />
+                                <Label text="Días Retraso:" styleClass="etiqueta-campo" />
                                 <TextField fx:id="txtDiasRetraso" prefWidth="60.0" text="0" />
-                                <Button fx:id="btnProcesarDevolucion" text="Procesar Devolución" style="-fx-font-weight: bold;" />
-                                <Button fx:id="btnCobrarMulta" text="Cobrar Multa en Caja" />
-                                <Button fx:id="btnCondonarMulta" text="Condonar Multa" />
-                                <Button fx:id="btnCorteCaja" text="Ver Corte de Caja" />
+                                <Button fx:id="btnProcesarDevolucion" text="📥 Procesar Devolución" styleClass="btn-primario" />
+                                <Button fx:id="btnCobrarMulta" text="💵 Cobrar Multa" styleClass="btn-exito" />
+                                <Button fx:id="btnCondonarMulta" text="Condonar" styleClass="btn-alerta" />
+                                <Button fx:id="btnCorteCaja" text="📊 Corte de Caja" styleClass="btn-violeta" />
                             </children>
                         </HBox>
 
-                        <Label text="Multas Registradas en Base de Datos SQL (Tarifa Oficial: $20.00 pesos por día hábil de retraso):" style="-fx-font-weight: bold;" />
+                        <Label text="Multas Registradas en Base de Datos SQL (Tarifa Oficial: $20.00 pesos por día hábil de retraso):" styleClass="etiqueta-campo" />
                         <TableView fx:id="Tmultas" VBox.vgrow="ALWAYS">
                             <columns>
                                 <TableColumn fx:id="colIdMulta" text="Folio Multa" prefWidth="100.0" />
@@ -214,31 +252,31 @@
                             </columnResizePolicy>
                         </TableView>
 
-                        <Label text="Detalle de Sanción y Arqueo de Corte de Caja:" style="-fx-font-weight: bold;" />
-                        <TextArea fx:id="txtDetalleMultaCorte" editable="false" wrapText="true" prefHeight="155.0" />
+                        <Label text="Detalle de Sanción y Arqueo de Corte de Caja:" styleClass="etiqueta-campo" />
+                        <TextArea fx:id="txtDetalleMultaCorte" editable="false" wrapText="true" prefHeight="155.0" styleClass="area-ticket" />
                     </children>
                 </VBox>
 
                 <!-- 5. PANEL DE RECEPCIÓN, SALA Y CENTRO DE CÓMPUTO -->
-                <VBox fx:id="paneAccesos" spacing="10.0" style="-fx-padding: 16;" visible="false" managed="false">
+                <VBox fx:id="paneAccesos" spacing="12.0" style="-fx-padding: 18;" visible="false" managed="false">
                     <children>
                         <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="panel-caja">
                             <children>
-                                <Button fx:id="btnVolverAccesos" text="← Inicio" />
-                                <Label text="Matrícula:" style="-fx-font-weight: bold;" />
+                                <Button fx:id="btnVolverAccesos" text="← Inicio" styleClass="btn-volver" />
+                                <Label text="Matrícula:" styleClass="etiqueta-campo" />
                                 <TextField fx:id="txtMatriculaAcceso" prefWidth="115.0" promptText="Ej. 2021001" />
-                                <Label text="Servicio:" style="-fx-font-weight: bold;" />
+                                <Label text="Servicio:" styleClass="etiqueta-campo" />
                                 <ComboBox fx:id="CtipoServicio" prefWidth="165.0" />
-                                <Label text="Equipo PC:" style="-fx-font-weight: bold;" />
+                                <Label text="Equipo PC:" styleClass="etiqueta-campo" />
                                 <ComboBox fx:id="Ccomputadora" prefWidth="115.0" />
-                                <Label text="Horas:" style="-fx-font-weight: bold;" />
+                                <Label text="Horas:" styleClass="etiqueta-campo" />
                                 <TextField fx:id="txtHorasPc" prefWidth="55.0" text="2" />
-                                <Button fx:id="btnRegistrarAcceso" text="Registrar Entrada" style="-fx-font-weight: bold;" />
-                                <Button fx:id="btnFinalizarAcceso" text="Finalizar Sesión" />
+                                <Button fx:id="btnRegistrarAcceso" text="✔ Registrar Entrada" styleClass="btn-info" />
+                                <Button fx:id="btnFinalizarAcceso" text="Finalizar Sesión" styleClass="btn-peligro" />
                             </children>
                         </HBox>
 
-                        <Label text="Bitácora de Accesos a Sala y Centro de Cómputo en Base de Datos SQL:" style="-fx-font-weight: bold;" />
+                        <Label text="Bitácora de Accesos a Sala y Centro de Cómputo en Base de Datos SQL:" styleClass="etiqueta-campo" />
                         <TableView fx:id="Taccesos" VBox.vgrow="ALWAYS">
                             <columns>
                                 <TableColumn fx:id="colIdAcceso" text="Folio" prefWidth="95.0" />
@@ -259,20 +297,21 @@
                 </VBox>
 
                 <!-- 6. PANEL DE PADRÓN DE LECTORES, CONSTANCIA DE NO ADEUDO Y ESTADÍSTICAS -->
-                <VBox fx:id="paneUsuarios" spacing="10.0" style="-fx-padding: 16;" visible="false" managed="false">
+                <VBox fx:id="paneUsuarios" spacing="12.0" style="-fx-padding: 18;" visible="false" managed="false">
                     <children>
                         <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="panel-caja">
                             <children>
-                                <Button fx:id="btnVolverUsuarios" text="← Inicio" />
-                                <Label text="Padrón de Lectores y Reportes" style="-fx-font-size: 15px; -fx-font-weight: bold;" />
-                                <Label text="Ordenar:" />
-                                <ComboBox fx:id="CordenarUsuarios" prefWidth="170.0" />
-                                <Button fx:id="btnEmitirConstancia" text="Emitir Constancia de No Adeudo" style="-fx-font-weight: bold;" />
-                                <Button fx:id="btnReporteEstadisticas" text="Reporte Estadístico por Carrera (CACEI)" />
+                                <Button fx:id="btnVolverUsuarios" text="← Inicio" styleClass="btn-volver" />
+                                <Label text="🎓 Padrón de Lectores y Reportes" styleClass="titulo-seccion" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label text="Ordenar:" styleClass="etiqueta-campo" />
+                                <ComboBox fx:id="CordenarUsuarios" prefWidth="160.0" />
+                                <Button fx:id="btnEmitirConstancia" text="📜 Constancia de No Adeudo" styleClass="btn-violeta" />
+                                <Button fx:id="btnReporteEstadisticas" text="📊 Reporte CACEI" styleClass="btn-primario" />
                             </children>
                         </HBox>
 
-                        <Label text="Alumnos y Docentes Registrados en Base de Datos SQL (Seleccione un lector):" style="-fx-font-weight: bold;" />
+                        <Label text="Alumnos y Docentes Registrados en Base de Datos SQL (Seleccione un lector):" styleClass="etiqueta-campo" />
                         <TableView fx:id="Tusuarios" VBox.vgrow="ALWAYS">
                             <columns>
                                 <TableColumn fx:id="colMatUsuario" text="Matrícula" prefWidth="95.0" />
@@ -290,8 +329,8 @@
                             </columnResizePolicy>
                         </TableView>
 
-                        <Label text="Constancia Oficial de No Adeudo / Reporte de Indicadores CACEI:" style="-fx-font-weight: bold;" />
-                        <TextArea fx:id="txtReporteUsuario" editable="false" wrapText="true" prefHeight="175.0" />
+                        <Label text="Constancia Oficial de No Adeudo / Reporte de Indicadores CACEI:" styleClass="etiqueta-campo" />
+                        <TextArea fx:id="txtReporteUsuario" editable="false" wrapText="true" prefHeight="175.0" styleClass="area-ticket" />
                     </children>
                 </VBox>
 
