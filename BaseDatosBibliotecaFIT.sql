@@ -95,6 +95,14 @@ CREATE TABLE Cuentas (
 );
 GO
 
+CREATE TABLE Cooldown (
+    Clave           VARCHAR(60) NOT NULL PRIMARY KEY,
+    Matricula       VARCHAR(20) NOT NULL,
+    Isbn            VARCHAR(30) NOT NULL,
+    FechaDevolucion VARCHAR(20) NOT NULL
+);
+GO
+
 -- =================================================================================================
 -- 2. CREACIÓN DE VISTAS / CONSULTAS (Misma estructura que ProyectoSistemaExamenes)
 -- =================================================================================================
@@ -127,6 +135,11 @@ GO
 CREATE VIEW ConsultaCuentas AS
 SELECT Usuario, Password, Nombre, Rol
 FROM Cuentas;
+GO
+
+CREATE VIEW ConsultaCooldown AS
+SELECT Clave, Matricula, Isbn, FechaDevolucion
+FROM Cooldown;
 GO
 
 -- =================================================================================================

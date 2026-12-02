@@ -56,7 +56,7 @@ public class Cbiblioteca extends javafx.application.Application {
 
     public static void cargadedatos() {
         inicializarArchivoSQLSiNoExiste();
-        asegurarTablaCuentas();
+        asegurarTablasExtra();
 
         Conexion_SQL conexion = new Conexion_SQL("localhost:1433", "BibliotecaFIT", "sa", "12345");
         BaseDatos bd = new BaseDatos(conexion.getConexion());
@@ -112,7 +112,7 @@ public class Cbiblioteca extends javafx.application.Application {
         conexion.cerrarConexion();
     }
 
-    private static void asegurarTablaCuentas() {
+    private static void asegurarTablasExtra() {
         File archivo = new File("DatosBiblioteca.accdb");
         if (!archivo.exists()) {
             return;
@@ -129,6 +129,10 @@ public class Cbiblioteca extends javafx.application.Application {
                             new String[] { "admin", "1234", "Getsel Giadans", "Jefatura" });
                     bd.insertar("Cuentas", "Usuario, Password, Nombre, Rol",
                             new String[] { "mostrador", "1234", "Mariana Rojas", "Auxiliar" });
+                }
+
+                if (!existeTabla(con, "Cooldown")) {
+                    st.execute("CREATE TABLE Cooldown (Clave TEXT(60) PRIMARY KEY, Matricula TEXT(20), Isbn TEXT(30), FechaDevolucion TEXT(20))");
                 }
             }
         } catch (Exception e) {
@@ -164,6 +168,7 @@ public class Cbiblioteca extends javafx.application.Application {
                 st.execute("CREATE TABLE Multas (IdMulta TEXT(30) PRIMARY KEY, IdPrestamo TEXT(30), Matricula TEXT(20), NombreUsuario TEXT(120), Monto TEXT(20), Fecha TEXT(20), Motivo TEXT(200), Estado TEXT(30))");
                 st.execute("CREATE TABLE Accesos (IdAcceso TEXT(30) PRIMARY KEY, Matricula TEXT(20), NombreUsuario TEXT(120), Carrera TEXT(80), TipoServicio TEXT(60), Computadora TEXT(20), Horas TEXT(10), FechaHoraEntrada TEXT(30), Estado TEXT(30))");
                 st.execute("CREATE TABLE Cuentas (Usuario TEXT(40) PRIMARY KEY, Password TEXT(60), Nombre TEXT(100), Rol TEXT(30))");
+                st.execute("CREATE TABLE Cooldown (Clave TEXT(60) PRIMARY KEY, Matricula TEXT(20), Isbn TEXT(30), FechaDevolucion TEXT(20))");
 
                 BaseDatos bd = new BaseDatos(con);
 
