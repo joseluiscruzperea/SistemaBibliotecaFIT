@@ -5,10 +5,12 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Optional;
 
 import Principal.SistemaBibliotecaFIT.Librerias.ListCrud;
 import Principal.SistemaBibliotecaFIT.Modelo.BaseDatos;
 import Principal.SistemaBibliotecaFIT.Modelo.Conexion_SQL;
+import Principal.SistemaBibliotecaFIT.Modelo.Cuenta;
 import Principal.SistemaBibliotecaFIT.Modelo.Libro;
 import Principal.SistemaBibliotecaFIT.Modelo.Multa;
 import Principal.SistemaBibliotecaFIT.Modelo.Prestamo;
@@ -16,6 +18,7 @@ import Principal.SistemaBibliotecaFIT.Modelo.RegistroAcceso;
 import Principal.SistemaBibliotecaFIT.Modelo.Usuario;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 public class ControladorPrincipal {
@@ -26,9 +29,15 @@ public class ControladorPrincipal {
     private static ListCrud<Prestamo> listaprestamos;
     private static ListCrud<Multa> listamultas;
     private static ListCrud<RegistroAcceso> listaaccesos;
+    private static ListCrud<Cuenta> listacuentas;
+
+    private String usuarioSesion = "";
+    private String nombreOperador = "";
+    private String rolSesion = "";
 
     public ControladorPrincipal(Cvista vista2, ListCrud<Libro> libros, ListCrud<Usuario> usuarios,
-            ListCrud<Prestamo> prestamos, ListCrud<Multa> multas, ListCrud<RegistroAcceso> accesos) {
+            ListCrud<Prestamo> prestamos, ListCrud<Multa> multas, ListCrud<RegistroAcceso> accesos,
+            ListCrud<Cuenta> cuentas) {
 
         this.vista = vista2;
         listalibros = libros;
@@ -36,6 +45,7 @@ public class ControladorPrincipal {
         listaprestamos = prestamos;
         listamultas = multas;
         listaaccesos = accesos;
+        listacuentas = cuentas;
 
         // 1. Carga de opciones en ComboBox de filtros, ordenamiento y servicios
         this.vista.getCcarreraFiltro().getItems().addAll(
@@ -48,6 +58,8 @@ public class ControladorPrincipal {
         this.vista.getCordenarLibros().getItems().addAll("Por Tarjeta", "Por Título", "Por Dewey", "Por Carrera");
         this.vista.getCordenarPrestamos().getItems().addAll("Por Folio", "Por Alumno", "Por Matrícula");
         this.vista.getCordenarUsuarios().getItems().addAll("Por Matrícula", "Por Nombre", "Por Carrera");
+        this.vista.getCordenarCuentas().getItems().addAll("Por Usuario", "Por Nombre", "Por Rol");
+        this.vista.getCcrudCuentaRol().getItems().addAll("Auxiliar", "Jefatura");
 
         this.vista.getCtipoServicio().getItems().addAll("Consulta en Sala", "Uso de Computadora");
         this.vista.getCcomputadora().getItems().addAll(
@@ -105,12 +117,18 @@ public class ControladorPrincipal {
         this.vista.getColAdeudoUsuario().setCellValueFactory(new PropertyValueFactory<>("adeudo"));
         this.vista.getColSemaforoUsuario().setCellValueFactory(new PropertyValueFactory<>("semaforo"));
 
+        this.vista.getColCuentaUsuario().setCellValueFactory(new PropertyValueFactory<>("usuario"));
+        this.vista.getColCuentaPassword().setCellValueFactory(new PropertyValueFactory<>("password"));
+        this.vista.getColCuentaNombre().setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        this.vista.getColCuentaRol().setCellValueFactory(new PropertyValueFactory<>("rol"));
+
         // 3. Enlace de listas con sus respectivas Tablas
         this.vista.getTlibros().setItems(listalibros.obtenerTodos());
         this.vista.getTprestamos().setItems(listaprestamos.obtenerTodos());
         this.vista.getTmultas().setItems(listamultas.obtenerTodos());
         this.vista.getTaccesos().setItems(listaaccesos.obtenerTodos());
         this.vista.getTusuarios().setItems(listausuarios.obtenerTodos());
+        this.vista.getTcuentas().setItems(listacuentas.obtenerTodos());
 
         // 4. Configuración de Listeners (ComboBox y TableView)
 
@@ -257,6 +275,34 @@ public class ControladorPrincipal {
             }
         });
 
+        // Listener Tabla Cuentas + Búsqueda en tiempo real + Ordenamiento
+        this.vista.getTcuentas().getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                this.vista.getTxtCrudCuentaUser().setText(newValue.getUsuario());
+                this.vista.getTxtCrudCuentaPass().setText(newValue.getPassword());
+                this.vista.getTxtCrudCuentaNombre().setText(newValue.getNombre());
+                this.vista.getCcrudCuentaRol().getSelectionModel().select(newValue.getRol());
+            }
+        });
+        this.vista.getTxtBuscarCuenta().textProperty().addListener((observable, oldValue, newValue) -> {
+            buscarCuentasEnTiempoReal();
+        });
+        this.vista.getCordenarCuentas().getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                if (newValue.equals("Por Usuario")) {
+                    listacuentas.obtenerTodos().sort((a, b) -> a.getUsuario().compareToIgnoreCase(b.getUsuario()));
+                } else if (newValue.equals("Por Nombre")) {
+                    listacuentas.obtenerTodos().sort((a, b) -> a.getNombre().compareToIgnoreCase(b.getNombre()));
+                } else if (newValue.equals("Por Rol")) {
+                    listacuentas.obtenerTodos().sort((a, b) -> a.getRol().compareToIgnoreCase(b.getRol()));
+                }
+                if (!listacuentas.obtenerTodos().isEmpty()) {
+                    this.vista.getTcuentas().getSelectionModel().selectFirst();
+                }
+                this.vista.getTcuentas().refresh();
+            }
+        });
+
         // 5. Eventos de Botones
         configurarEventosBotones();
 
@@ -265,6 +311,8 @@ public class ControladorPrincipal {
         this.vista.getCordenarLibros().getSelectionModel().selectFirst();
         this.vista.getCordenarPrestamos().getSelectionModel().selectFirst();
         this.vista.getCordenarUsuarios().getSelectionModel().selectFirst();
+        this.vista.getCordenarCuentas().getSelectionModel().selectFirst();
+        this.vista.getCcrudCuentaRol().getSelectionModel().selectFirst();
         this.vista.getCtipoServicio().getSelectionModel().selectFirst();
         this.vista.getCcomputadora().getSelectionModel().selectFirst();
 
@@ -283,9 +331,17 @@ public class ControladorPrincipal {
         if (!listausuarios.obtenerTodos().isEmpty()) {
             this.vista.getTusuarios().getSelectionModel().selectFirst();
         }
+        if (!listacuentas.obtenerTodos().isEmpty()) {
+            this.vista.getTcuentas().getSelectionModel().selectFirst();
+        }
     }
 
     private void configurarEventosBotones() {
+        // Login y cierre de sesión
+        this.vista.getBtnIniciarSesion().setOnAction(e -> iniciarSesion());
+        this.vista.getTxtPasswordLogin().setOnAction(e -> iniciarSesion());
+        this.vista.getBtnCerrarSesion().setOnAction(e -> cerrarSesion());
+
         // Navegación desde Inicio
         this.vista.getBtnIrCatalogo().setOnAction(e -> {
             Libros("");
@@ -322,6 +378,14 @@ public class ControladorPrincipal {
             }
             cambiarPanel("USUARIOS");
         });
+        this.vista.getBtnIrCuentas().setOnAction(e -> {
+            if (!this.rolSesion.equalsIgnoreCase("Jefatura")) {
+                mostrarAlerta(AlertType.WARNING, "Acceso Restringido", "Solo Jefatura puede administrar cuentas de operadores.");
+                return;
+            }
+            buscarCuentasEnTiempoReal();
+            cambiarPanel("CUENTAS");
+        });
 
         // Botones Volver a Inicio
         this.vista.getBtnVolverCatalogo().setOnAction(e -> cambiarPanel("INICIO"));
@@ -329,6 +393,7 @@ public class ControladorPrincipal {
         this.vista.getBtnVolverDevoluciones().setOnAction(e -> cambiarPanel("INICIO"));
         this.vista.getBtnVolverAccesos().setOnAction(e -> cambiarPanel("INICIO"));
         this.vista.getBtnVolverUsuarios().setOnAction(e -> cambiarPanel("INICIO"));
+        this.vista.getBtnVolverCuentas().setOnAction(e -> cambiarPanel("INICIO"));
 
         // Eventos del Catálogo
         this.vista.getBtnBuscarLibro().setOnAction(e -> buscarLibrosCatalogo());
@@ -353,9 +418,17 @@ public class ControladorPrincipal {
         // Eventos de Padrón de Lectores y Reportes
         this.vista.getBtnEmitirConstancia().setOnAction(e -> emitirConstanciaNoAdeudo());
         this.vista.getBtnReporteEstadisticas().setOnAction(e -> generarReporteEstadisticas());
+
+        // Cuentas de Operadores (CRUD)
+        this.vista.getBtnNuevaCuenta().setOnAction(e -> limpiarCamposCuenta());
+        this.vista.getBtnGuardarCuenta().setOnAction(e -> guardarCuentaCrud());
+        this.vista.getBtnEliminarCuenta().setOnAction(e -> eliminarCuentaCrud());
     }
 
     private void cambiarPanel(String panel) {
+        this.vista.getPaneLogin().setVisible(panel.equals("LOGIN"));
+        this.vista.getPaneLogin().setManaged(panel.equals("LOGIN"));
+
         this.vista.getPaneInicio().setVisible(panel.equals("INICIO"));
         this.vista.getPaneInicio().setManaged(panel.equals("INICIO"));
 
@@ -373,6 +446,76 @@ public class ControladorPrincipal {
 
         this.vista.getPaneUsuarios().setVisible(panel.equals("USUARIOS"));
         this.vista.getPaneUsuarios().setManaged(panel.equals("USUARIOS"));
+
+        this.vista.getPaneCuentas().setVisible(panel.equals("CUENTAS"));
+        this.vista.getPaneCuentas().setManaged(panel.equals("CUENTAS"));
+    }
+
+    // =========================================================================
+    // INICIO DE SESIÓN POR ROLES
+    // =========================================================================
+
+    private void iniciarSesion() {
+        String user = this.vista.getTxtUsuarioLogin().getText().trim();
+        String pass = this.vista.getTxtPasswordLogin().getText().trim();
+
+        if (user.isEmpty() || pass.isEmpty()) {
+            mostrarErrorLogin("Ingrese su usuario y contraseña.");
+            return;
+        }
+
+        Conexion_SQL conexion = new Conexion_SQL("localhost:1433", "BibliotecaFIT", "sa", "12345");
+        BaseDatos bd = new BaseDatos(conexion.getConexion());
+        ArrayList<String[]> datos = bd.consultar("Cuentas", "*", "Usuario = ? AND Password = '" + pass.replace("'", "") + "'", user);
+        conexion.cerrarConexion();
+
+        if (datos.isEmpty()) {
+            mostrarErrorLogin("Usuario o contraseña incorrectos.");
+            return;
+        }
+
+        this.usuarioSesion = datos.get(0)[0];
+        this.nombreOperador = datos.get(0)[2];
+        this.rolSesion = datos.get(0)[3];
+
+        this.vista.getLblErrorLogin().setVisible(false);
+        this.vista.getLblErrorLogin().setManaged(false);
+        this.vista.getLblUsuarioSesion().setText("👤 " + rolSesion + ": " + nombreOperador);
+        this.vista.getLblUsuarioSesion().setVisible(true);
+        this.vista.getLblUsuarioSesion().setManaged(true);
+        this.vista.getBtnCerrarSesion().setVisible(true);
+        this.vista.getBtnCerrarSesion().setManaged(true);
+
+        aplicarPermisosPorRol();
+        cambiarPanel("INICIO");
+    }
+
+    private void mostrarErrorLogin(String msg) {
+        this.vista.getLblErrorLogin().setText("❌ " + msg);
+        this.vista.getLblErrorLogin().setVisible(true);
+        this.vista.getLblErrorLogin().setManaged(true);
+    }
+
+    private void cerrarSesion() {
+        this.usuarioSesion = "";
+        this.nombreOperador = "";
+        this.rolSesion = "";
+        this.vista.getTxtUsuarioLogin().clear();
+        this.vista.getTxtPasswordLogin().clear();
+        this.vista.getLblUsuarioSesion().setVisible(false);
+        this.vista.getLblUsuarioSesion().setManaged(false);
+        this.vista.getBtnCerrarSesion().setVisible(false);
+        this.vista.getBtnCerrarSesion().setManaged(false);
+        cambiarPanel("LOGIN");
+        this.vista.getTxtUsuarioLogin().requestFocus();
+    }
+
+    private void aplicarPermisosPorRol() {
+        boolean esJefatura = this.rolSesion.equalsIgnoreCase("Jefatura");
+        this.vista.getBtnCondonarMulta().setDisable(!esJefatura);
+        this.vista.getBtnDeshacerPrestamo().setDisable(!esJefatura);
+        this.vista.getCardCuentas().setVisible(esJefatura);
+        this.vista.getCardCuentas().setManaged(esJefatura);
     }
 
     private void buscarLibrosCatalogo() {
@@ -1070,6 +1213,124 @@ public class ControladorPrincipal {
             for (String[] d : datos) {
                 RegistroAcceso nodo = new RegistroAcceso(d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8]);
                 listaaccesos.agregar(nodo);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        conexion.cerrarConexion();
+    }
+
+    // =========================================================================
+    // GESTIÓN DE CUENTAS DE OPERADORES (SOLO JEFATURA)
+    // =========================================================================
+
+    private void buscarCuentasEnTiempoReal() {
+        Cuentas();
+        String filtro = this.vista.getTxtBuscarCuenta().getText().trim().toLowerCase();
+        if (!filtro.isEmpty()) {
+            ArrayList<Cuenta> filtradas = new ArrayList<>();
+            for (Cuenta c : listacuentas.obtenerTodos()) {
+                if (c.getUsuario().toLowerCase().contains(filtro)
+                        || c.getNombre().toLowerCase().contains(filtro)
+                        || c.getRol().toLowerCase().contains(filtro)) {
+                    filtradas.add(c);
+                }
+            }
+            listacuentas.obtenerTodos().clear();
+            for (Cuenta c : filtradas) {
+                listacuentas.agregar(c);
+            }
+        }
+        if (!listacuentas.obtenerTodos().isEmpty()) {
+            this.vista.getTcuentas().getSelectionModel().selectFirst();
+        }
+        this.vista.getTcuentas().refresh();
+    }
+
+    private void limpiarCamposCuenta() {
+        this.vista.getTxtCrudCuentaUser().clear();
+        this.vista.getTxtCrudCuentaPass().clear();
+        this.vista.getTxtCrudCuentaNombre().clear();
+        this.vista.getCcrudCuentaRol().getSelectionModel().selectFirst();
+        this.vista.getTxtCrudCuentaUser().requestFocus();
+    }
+
+    private void guardarCuentaCrud() {
+        String user = this.vista.getTxtCrudCuentaUser().getText().trim();
+        String pass = this.vista.getTxtCrudCuentaPass().getText().trim();
+        String nombre = this.vista.getTxtCrudCuentaNombre().getText().trim();
+        String rol = this.vista.getCcrudCuentaRol().getSelectionModel().getSelectedItem();
+
+        if (user.isEmpty() || pass.isEmpty() || nombre.isEmpty()) {
+            mostrarAlerta(AlertType.WARNING, "Campos requeridos", "Ingrese Usuario, Contraseña y Nombre Completo.");
+            return;
+        }
+
+        Cuentas();
+        Cuenta existente = null;
+        for (Cuenta c : listacuentas.obtenerTodos()) {
+            if (c.getUsuario().equalsIgnoreCase(user)) {
+                existente = c;
+                break;
+            }
+        }
+
+        Conexion_SQL conexion = new Conexion_SQL("localhost:1433", "BibliotecaFIT", "sa", "12345");
+        BaseDatos bd = new BaseDatos(conexion.getConexion());
+
+        if (existente == null) {
+            bd.insertar("Cuentas", "Usuario, Password, Nombre, Rol",
+                    new String[] { user, pass, nombre, rol });
+            mostrarAlerta(AlertType.INFORMATION, "Cuenta Creada", "La cuenta '" + user + "' con rol " + rol + " se guardó en SQL.");
+        } else {
+            bd.modificar("Cuentas", "Password", pass, "Usuario = '" + existente.getUsuario() + "'");
+            bd.modificar("Cuentas", "Nombre", nombre, "Usuario = '" + existente.getUsuario() + "'");
+            bd.modificar("Cuentas", "Rol", rol, "Usuario = '" + existente.getUsuario() + "'");
+            mostrarAlerta(AlertType.INFORMATION, "Cuenta Actualizada", "Se actualizaron los datos de la cuenta '" + existente.getUsuario() + "'.");
+        }
+        conexion.cerrarConexion();
+        buscarCuentasEnTiempoReal();
+    }
+
+    private void eliminarCuentaCrud() {
+        Cuenta sel = this.vista.getTcuentas().getSelectionModel().getSelectedItem();
+        if (sel == null) {
+            mostrarAlerta(AlertType.WARNING, "Seleccione una cuenta", "Seleccione una cuenta de la tabla para eliminar.");
+            return;
+        }
+        if (sel.getUsuario().equalsIgnoreCase(this.usuarioSesion)) {
+            mostrarAlerta(AlertType.WARNING, "Operación No Permitida", "No puede eliminar la cuenta con la que tiene la sesión activa.");
+            return;
+        }
+
+        Alert conf = new Alert(AlertType.CONFIRMATION);
+        conf.setTitle("Eliminar Cuenta");
+        conf.setHeaderText(null);
+        conf.setContentText("¿Seguro que desea eliminar la cuenta '" + sel.getUsuario() + "' (" + sel.getNombre() + ")?");
+        Optional<ButtonType> res = conf.showAndWait();
+        if (res.isPresent() && res.get() == ButtonType.OK) {
+            Conexion_SQL conexion = new Conexion_SQL("localhost:1433", "BibliotecaFIT", "sa", "12345");
+            BaseDatos bd = new BaseDatos(conexion.getConexion());
+            bd.eliminar("Cuentas", "Usuario", sel.getUsuario());
+            conexion.cerrarConexion();
+            limpiarCamposCuenta();
+            buscarCuentasEnTiempoReal();
+        }
+    }
+
+    public static void Cuentas() {
+        listacuentas.obtenerTodos().clear();
+
+        Conexion_SQL conexion = new Conexion_SQL("localhost:1433", "BibliotecaFIT", "sa", "12345");
+        BaseDatos bd = new BaseDatos(conexion.getConexion());
+
+        ArrayList<String[]> datos = bd.consultar("Cuentas", "*", "");
+
+        try {
+            for (String[] d : datos) {
+                Cuenta nodo = new Cuenta(d[0], d[1], d[2], d[3]);
+                listacuentas.agregar(nodo);
             }
         } catch (Exception e) {
             e.printStackTrace();

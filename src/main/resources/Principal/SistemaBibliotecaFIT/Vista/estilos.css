@@ -39,6 +39,17 @@
     -fx-font-weight: bold;
 }
 
+.badge-rol {
+    -fx-background-color: rgba(99, 102, 241, 0.22);
+    -fx-border-color: #818cf8;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 5 14 5 14;
+    -fx-text-fill: #e0e7ff;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
 /* TITULOS DE PANTALLA */
 .titulo-pagina {
     -fx-font-size: 26px;
@@ -234,7 +245,7 @@
 }
 
 /* CAMPOS DE TEXTO Y COMBOBOX */
-.text-field {
+.text-field, .password-field {
     -fx-background-color: #f8fafc;
     -fx-border-color: #cbd5e1;
     -fx-border-radius: 8;
@@ -243,7 +254,7 @@
     -fx-text-fill: #0f172a;
 }
 
-.text-field:focused {
+.text-field:focused, .password-field:focused {
     -fx-background-color: #ffffff;
     -fx-border-color: #4f46e5;
 }

@@ -87,6 +87,14 @@ CREATE TABLE Accesos (
 );
 GO
 
+CREATE TABLE Cuentas (
+    Usuario  VARCHAR(40)  NOT NULL PRIMARY KEY,
+    Password VARCHAR(60)  NOT NULL,
+    Nombre   VARCHAR(100) NOT NULL,
+    Rol      VARCHAR(30)  NOT NULL
+);
+GO
+
 -- =================================================================================================
 -- 2. CREACIÓN DE VISTAS / CONSULTAS (Misma estructura que ProyectoSistemaExamenes)
 -- =================================================================================================
@@ -114,6 +122,11 @@ GO
 CREATE VIEW ConsultaAccesos AS
 SELECT IdAcceso, Matricula, NombreUsuario, Carrera, TipoServicio, Computadora, Horas, FechaHoraEntrada, Estado
 FROM Accesos;
+GO
+
+CREATE VIEW ConsultaCuentas AS
+SELECT Usuario, Password, Nombre, Rol
+FROM Cuentas;
 GO
 
 -- =================================================================================================
@@ -167,4 +180,9 @@ INSERT INTO Accesos (IdAcceso, Matricula, NombreUsuario, Carrera, TipoServicio, 
 ('ACC-0001', '2021001', 'Juan Pérez Ramos',     'Ingeniería Civil',               'Uso de Computadora', 'PC-04',      '2', '19/11/2026 09:00', 'En Sesión'),
 ('ACC-0002', '2022001', 'Mariana Tovar Méndez', 'Ingeniería Industrial',          'Consulta en Sala',   'N/A (Sala)', '0', '19/11/2026 09:30', 'En Sesión'),
 ('ACC-0003', '2023001', 'Sofía Mendoza Ríos',   'Lic. en Negocios y Tecnologías', 'Uso de Computadora', 'PC-07',      '1', '19/11/2026 10:00', 'En Sesión');
+GO
+
+INSERT INTO Cuentas (Usuario, Password, Nombre, Rol) VALUES
+('admin',     '1234', 'Getsel Giadans', 'Jefatura'),
+('mostrador', '1234', 'Mariana Rojas',  'Auxiliar');
 GO

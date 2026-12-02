@@ -3,6 +3,7 @@ package Principal.SistemaBibliotecaFIT;
 import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
 
@@ -11,6 +12,7 @@ import Principal.SistemaBibliotecaFIT.Controlador.Cvista;
 import Principal.SistemaBibliotecaFIT.Librerias.ListCrud;
 import Principal.SistemaBibliotecaFIT.Modelo.BaseDatos;
 import Principal.SistemaBibliotecaFIT.Modelo.Conexion_SQL;
+import Principal.SistemaBibliotecaFIT.Modelo.Cuenta;
 import Principal.SistemaBibliotecaFIT.Modelo.Libro;
 import Principal.SistemaBibliotecaFIT.Modelo.Multa;
 import Principal.SistemaBibliotecaFIT.Modelo.Prestamo;
@@ -28,6 +30,7 @@ public class Cbiblioteca extends javafx.application.Application {
     static ListCrud<Prestamo> listaprestamos;
     static ListCrud<Multa> listamultas;
     static ListCrud<RegistroAcceso> listaaccesos;
+    static ListCrud<Cuenta> listacuentas;
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -40,7 +43,7 @@ public class Cbiblioteca extends javafx.application.Application {
         System.out.println("son " + listalibros.cantidad() + " ejemplares en el catálogo");
 
         ControladorPrincipal controlador = new ControladorPrincipal(
-                vista, listalibros, listausuarios, listaprestamos, listamultas, listaaccesos);
+                vista, listalibros, listausuarios, listaprestamos, listamultas, listaaccesos, listacuentas);
 
         Scene scene = new Scene(root);
         scene.getStylesheets().add(getClass().getResource("Vista/estilos.css").toExternalForm());
@@ -53,6 +56,7 @@ public class Cbiblioteca extends javafx.application.Application {
 
     public static void cargadedatos() {
         inicializarArchivoSQLSiNoExiste();
+        asegurarTablaCuentas();
 
         Conexion_SQL conexion = new Conexion_SQL("localhost:1433", "BibliotecaFIT", "sa", "12345");
         BaseDatos bd = new BaseDatos(conexion.getConexion());
@@ -62,12 +66,14 @@ public class Cbiblioteca extends javafx.application.Application {
         listaprestamos = new ListCrud<>();
         listamultas = new ListCrud<>();
         listaaccesos = new ListCrud<>();
+        listacuentas = new ListCrud<>();
 
         ArrayList<String[]> datosLibros = bd.consultar("Libros", "*", "");
         ArrayList<String[]> datosUsuarios = bd.consultar("Usuarios", "*", "");
         ArrayList<String[]> datosPrestamos = bd.consultar("Prestamos", "*", "");
         ArrayList<String[]> datosMultas = bd.consultar("Multas", "*", "");
         ArrayList<String[]> datosAccesos = bd.consultar("Accesos", "*", "");
+        ArrayList<String[]> datosCuentas = bd.consultar("Cuentas", "*", "");
 
         try {
             for (String[] d : datosLibros) {
@@ -94,11 +100,52 @@ public class Cbiblioteca extends javafx.application.Application {
                 RegistroAcceso nodo = new RegistroAcceso(d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8]);
                 listaaccesos.agregar(nodo);
             }
+
+            for (String[] d : datosCuentas) {
+                Cuenta nodo = new Cuenta(d[0], d[1], d[2], d[3]);
+                listacuentas.agregar(nodo);
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
 
         conexion.cerrarConexion();
+    }
+
+    private static void asegurarTablaCuentas() {
+        File archivo = new File("DatosBiblioteca.accdb");
+        if (!archivo.exists()) {
+            return;
+        }
+        try {
+            Class.forName("net.ucanaccess.jdbc.UcanaccessDriver");
+            try (Connection con = DriverManager.getConnection("jdbc:ucanaccess://DatosBiblioteca.accdb", "", "");
+                 Statement st = con.createStatement()) {
+
+                if (!existeTabla(con, "Cuentas")) {
+                    st.execute("CREATE TABLE Cuentas (Usuario TEXT(40) PRIMARY KEY, Password TEXT(60), Nombre TEXT(100), Rol TEXT(30))");
+                    BaseDatos bd = new BaseDatos(con);
+                    bd.insertar("Cuentas", "Usuario, Password, Nombre, Rol",
+                            new String[] { "admin", "1234", "Getsel Giadans", "Jefatura" });
+                    bd.insertar("Cuentas", "Usuario, Password, Nombre, Rol",
+                            new String[] { "mostrador", "1234", "Mariana Rojas", "Auxiliar" });
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static boolean existeTabla(Connection con, String nombreTabla) {
+        try (ResultSet rs = con.getMetaData().getTables(null, null, null, new String[] { "TABLE" })) {
+            while (rs.next()) {
+                if (nombreTabla.equalsIgnoreCase(rs.getString("TABLE_NAME"))) {
+                    return true;
+                }
+            }
+        } catch (Exception e) {
+        }
+        return false;
     }
 
     private static void inicializarArchivoSQLSiNoExiste() {
@@ -116,6 +163,7 @@ public class Cbiblioteca extends javafx.application.Application {
                 st.execute("CREATE TABLE Prestamos (IdPrestamo TEXT(30) PRIMARY KEY, Matricula TEXT(20), NombreUsuario TEXT(120), FolioTarjeta TEXT(20), TituloLibro TEXT(150), FechaPrestamo TEXT(20), FechaLimite TEXT(20), Prorrogas TEXT(10), Estado TEXT(40))");
                 st.execute("CREATE TABLE Multas (IdMulta TEXT(30) PRIMARY KEY, IdPrestamo TEXT(30), Matricula TEXT(20), NombreUsuario TEXT(120), Monto TEXT(20), Fecha TEXT(20), Motivo TEXT(200), Estado TEXT(30))");
                 st.execute("CREATE TABLE Accesos (IdAcceso TEXT(30) PRIMARY KEY, Matricula TEXT(20), NombreUsuario TEXT(120), Carrera TEXT(80), TipoServicio TEXT(60), Computadora TEXT(20), Horas TEXT(10), FechaHoraEntrada TEXT(30), Estado TEXT(30))");
+                st.execute("CREATE TABLE Cuentas (Usuario TEXT(40) PRIMARY KEY, Password TEXT(60), Nombre TEXT(100), Rol TEXT(30))");
 
                 BaseDatos bd = new BaseDatos(con);
 
@@ -178,6 +226,11 @@ public class Cbiblioteca extends javafx.application.Application {
                 for (String[] a : accesos) {
                     bd.insertar("Accesos", "IdAcceso, Matricula, NombreUsuario, Carrera, TipoServicio, Computadora, Horas, FechaHoraEntrada, Estado", a);
                 }
+
+                bd.insertar("Cuentas", "Usuario, Password, Nombre, Rol",
+                        new String[] { "admin", "1234", "Getsel Giadans", "Jefatura" });
+                bd.insertar("Cuentas", "Usuario, Password, Nombre, Rol",
+                        new String[] { "mostrador", "1234", "Mariana Rojas", "Auxiliar" });
             }
         } catch (Exception e) {
             e.printStackTrace();

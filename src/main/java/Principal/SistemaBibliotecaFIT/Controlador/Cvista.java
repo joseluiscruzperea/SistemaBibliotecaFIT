@@ -1,5 +1,6 @@
 package Principal.SistemaBibliotecaFIT.Controlador;
 
+import Principal.SistemaBibliotecaFIT.Modelo.Cuenta;
 import Principal.SistemaBibliotecaFIT.Modelo.Libro;
 import Principal.SistemaBibliotecaFIT.Modelo.Multa;
 import Principal.SistemaBibliotecaFIT.Modelo.Prestamo;
@@ -9,6 +10,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
@@ -19,8 +21,14 @@ public class Cvista {
 
     @FXML
     Label lblEstadoBD;
+    @FXML
+    Label lblUsuarioSesion;
+    @FXML
+    Button btnCerrarSesion;
 
     // Paneles principales
+    @FXML
+    VBox paneLogin;
     @FXML
     VBox paneInicio;
     @FXML
@@ -33,6 +41,18 @@ public class Cvista {
     VBox paneAccesos;
     @FXML
     VBox paneUsuarios;
+    @FXML
+    VBox paneCuentas;
+
+    // 0. Login
+    @FXML
+    TextField txtUsuarioLogin;
+    @FXML
+    PasswordField txtPasswordLogin;
+    @FXML
+    Label lblErrorLogin;
+    @FXML
+    Button btnIniciarSesion;
 
     // 1. Inicio
     @FXML
@@ -45,6 +65,10 @@ public class Cvista {
     Button btnIrAccesos;
     @FXML
     Button btnIrUsuarios;
+    @FXML
+    VBox cardCuentas;
+    @FXML
+    Button btnIrCuentas;
 
     // 2. Panel de Catálogo y Apartado
     @FXML
@@ -228,21 +252,64 @@ public class Cvista {
     @FXML
     TextArea txtReporteUsuario;
 
+    // 7. Panel de Cuentas de Operadores (Jefatura)
+    @FXML
+    Button btnVolverCuentas;
+    @FXML
+    TextField txtBuscarCuenta;
+    @FXML
+    ComboBox<String> CordenarCuentas;
+    @FXML
+    TableView<Cuenta> Tcuentas;
+    @FXML
+    TableColumn<Cuenta, String> colCuentaUsuario;
+    @FXML
+    TableColumn<Cuenta, String> colCuentaPassword;
+    @FXML
+    TableColumn<Cuenta, String> colCuentaNombre;
+    @FXML
+    TableColumn<Cuenta, String> colCuentaRol;
+    @FXML
+    TextField txtCrudCuentaUser;
+    @FXML
+    TextField txtCrudCuentaPass;
+    @FXML
+    TextField txtCrudCuentaNombre;
+    @FXML
+    ComboBox<String> CcrudCuentaRol;
+    @FXML
+    Button btnNuevaCuenta;
+    @FXML
+    Button btnGuardarCuenta;
+    @FXML
+    Button btnEliminarCuenta;
+
     // Getters
     public Label getLblEstadoBD() { return lblEstadoBD; }
+    public Label getLblUsuarioSesion() { return lblUsuarioSesion; }
+    public Button getBtnCerrarSesion() { return btnCerrarSesion; }
 
+    public VBox getPaneLogin() { return paneLogin; }
     public VBox getPaneInicio() { return paneInicio; }
     public VBox getPaneCatalogo() { return paneCatalogo; }
     public VBox getPanePrestamos() { return panePrestamos; }
     public VBox getPaneDevoluciones() { return paneDevoluciones; }
     public VBox getPaneAccesos() { return paneAccesos; }
     public VBox getPaneUsuarios() { return paneUsuarios; }
+    public VBox getPaneCuentas() { return paneCuentas; }
+
+    public TextField getTxtUsuarioLogin() { return txtUsuarioLogin; }
+    public PasswordField getTxtPasswordLogin() { return txtPasswordLogin; }
+    public Label getLblErrorLogin() { return lblErrorLogin; }
+    public Button getBtnIniciarSesion() { return btnIniciarSesion; }
 
     public Button getBtnIrCatalogo() { return btnIrCatalogo; }
     public Button getBtnIrPrestamos() { return btnIrPrestamos; }
     public Button getBtnIrDevoluciones() { return btnIrDevoluciones; }
     public Button getBtnIrAccesos() { return btnIrAccesos; }
     public Button getBtnIrUsuarios() { return btnIrUsuarios; }
+    public VBox getCardCuentas() { return cardCuentas; }
+    public Button getBtnIrCuentas() { return btnIrCuentas; }
 
     public Button getBtnVolverCatalogo() { return btnVolverCatalogo; }
     public ComboBox<String> getCcarreraFiltro() { return CcarreraFiltro; }
@@ -334,4 +401,20 @@ public class Cvista {
     public TableColumn<Usuario, String> getColAdeudoUsuario() { return colAdeudoUsuario; }
     public TableColumn<Usuario, String> getColSemaforoUsuario() { return colSemaforoUsuario; }
     public TextArea getTxtReporteUsuario() { return txtReporteUsuario; }
+
+    public Button getBtnVolverCuentas() { return btnVolverCuentas; }
+    public TextField getTxtBuscarCuenta() { return txtBuscarCuenta; }
+    public ComboBox<String> getCordenarCuentas() { return CordenarCuentas; }
+    public TableView<Cuenta> getTcuentas() { return Tcuentas; }
+    public TableColumn<Cuenta, String> getColCuentaUsuario() { return colCuentaUsuario; }
+    public TableColumn<Cuenta, String> getColCuentaPassword() { return colCuentaPassword; }
+    public TableColumn<Cuenta, String> getColCuentaNombre() { return colCuentaNombre; }
+    public TableColumn<Cuenta, String> getColCuentaRol() { return colCuentaRol; }
+    public TextField getTxtCrudCuentaUser() { return txtCrudCuentaUser; }
+    public TextField getTxtCrudCuentaPass() { return txtCrudCuentaPass; }
+    public TextField getTxtCrudCuentaNombre() { return txtCrudCuentaNombre; }
+    public ComboBox<String> getCcrudCuentaRol() { return CcrudCuentaRol; }
+    public Button getBtnNuevaCuenta() { return btnNuevaCuenta; }
+    public Button getBtnGuardarCuenta() { return btnGuardarCuenta; }
+    public Button getBtnEliminarCuenta() { return btnEliminarCuenta; }
 }
