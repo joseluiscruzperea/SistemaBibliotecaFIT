@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Manual de Usuario - BiblioFIT (Sistema Integral de Biblioteca FIT-UAT)</title>
+<style>
+  @page {
+    size: letter;
+    margin: 18mm 18mm 20mm 18mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.55;
+    font-size: 10.5pt;
+    margin: 0;
+    padding: 0;
+  }
+  /* PORTADA */
+  .cover {
+    page-break-after: always;
+    min-height: 235mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(155deg, #0f172a 0%, #1e293b 55%, #312e81 100%);
+    color: #ffffff;
+    padding: 46px 42px;
+    border-radius: 14px;
+  }
+  .cover-top {
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 18px;
+  }
+  .cover-inst {
+    font-size: 11pt;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #a5b4fc;
+    font-weight: 700;
+  }
+  .cover-fac {
+    font-size: 13pt;
+    color: #e2e8f0;
+    margin-top: 4px;
+  }
+  .cover-center {
+    margin: 50px 0;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(99, 102, 241, 0.3);
+    border: 1px solid #818cf8;
+    color: #e0e7ff;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .cover-title {
+    font-size: 32pt;
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 14px 0;
+    color: #ffffff;
+  }
+  .cover-subtitle {
+    font-size: 14pt;
+    color: #cbd5e1;
+    font-weight: 400;
+    margin: 0 0 28px 0;
+  }
+  .cover-desc {
+    font-size: 10.5pt;
+    color: #cbd5e1;
+    max-width: 92%;
+    line-height: 1.65;
+  }
+  .cover-meta {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 10px;
+    padding: 18px 22px;
+    display: table;
+    width: 100%;
+  }
+  .cover-meta-row {
+    display: table-row;
+  }
+  .cover-meta-cell {
+    display: table-cell;
+    padding: 5px 10px;
+    font-size: 9.5pt;
+  }
+  .cover-meta-label {
+    color: #94a3b8;
+    font-weight: 600;
+    width: 34%;
+  }
+  .cover-meta-val {
+    color: #f8fafc;
+    font-weight: 600;
+  }
+
+  /* ENCABEZADOS */
+  h1 {
+    font-size: 18pt;
+    color: #0f172a;
+    border-bottom: 3px solid #4f46e5;
+    padding-bottom: 6px;
+    margin-top: 22px;
+    margin-bottom: 12px;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 13pt;
+    color: #312e81;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 11pt;
+    color: #0f172a;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 9px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 4px 0 12px 0;
+    padding-left: 22px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+
+  /* TABLAS */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+  th {
+    background-color: #0f172a;
+    color: #ffffff;
+    text-align: left;
+    padding: 8px 10px;
+    font-weight: 700;
+  }
+  td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 10px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+
+  /* CAJAS Y BADGES */
+  .box {
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin: 10px 0 14px 0;
+    page-break-inside: avoid;
+  }
+  .box-info {
+    background-color: #eef2ff;
+    border-left: 4px solid #4f46e5;
+  }
+  .box-tip {
+    background-color: #ecfdf5;
+    border-left: 4px solid #10b981;
+  }
+  .box-warn {
+    background-color: #fffbeb;
+    border-left: 4px solid #f59e0b;
+  }
+  .box-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #0f172a;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 8.5pt;
+    font-weight: 700;
+  }
+  .pill-green { background: #dcfce7; color: #166534; }
+  .pill-yellow { background: #fef9c3; color: #854d0e; }
+  .pill-red { background: #fee2e2; color: #991b1b; }
+  .pill-indigo { background: #e0e7ff; color: #3730a3; }
+
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9pt;
+    color: #0f172a;
+  }
+
+  .toc {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px 22px;
+    margin-bottom: 18px;
+  }
+  .toc ol {
+    margin: 6px 0 0 0;
+  }
+  .toc li {
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #1e293b;
+  }
+  .toc ul {
+    margin: 4px 0 6px 0;
+    font-weight: 400;
+    color: #475569;
+  }
+
+  .module-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 14px;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .module-header {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #1e1b4b;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+  }
+  .figure-box {
+    margin: 10px 0 14px 0;
+    padding: 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .figure-box img {
+    width: 100%;
+    max-height: 112mm;
+    object-fit: contain;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    display: block;
+    margin: 0 auto;
+  }
+  .figure-caption {
+    font-size: 8.8pt;
+    color: #475569;
+    font-style: italic;
+    margin-top: 6px;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .footer-note {
+    margin-top: 24px;
+    padding-top: 10px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 9pt;
+    color: #64748b;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PORTADA ==================== -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-inst">Universidad Autónoma de Tamaulipas</div>
+    <div class="cover-fac">Facultad de Ingeniería (FIT) · Biblioteca Institucional</div>
+  </div>
+
+  <div class="cover-center">
+    <div class="cover-badge">Manual de Usuario Oficial</div>
+    <h1 class="cover-title" style="border:none; color:#fff; margin:0 0 14px 0; padding:0;">BiblioFIT</h1>
+    <div class="cover-subtitle">Sistema Integral de Apartado y Biblioteca</div>
+    <p class="cover-desc">
+      Guía operativa completa para el personal de Jefatura y Auxiliares de Mostrador.
+      Describe el inicio de sesión por roles, la administración del catálogo Dewey,
+      préstamos y prórrogas, devoluciones con cálculo automático de multas, control de
+      sala y cómputo, emisión de constancias de no adeudo y reportes de indicadores CACEI.
+    </p>
+  </div>
+
+  <div class="cover-meta">
+    <div class="cover-meta-row">
+      <div class="cover-meta-cell cover-meta-label">Aplicación:</div>
+      <div class="cover-meta-cell cover-meta-val">SistemaBibliotecaFIT (JavaFX + MVC)</div>
+    </div>
+    <div class="cover-meta-row">
+      <div class="cover-meta-cell cover-meta-label">Persistencia de Datos:</div>
+      <div class="cover-meta-cell cover-meta-val">SQL Server (BibliotecaFIT) con respaldo local Access (DatosBiblioteca.accdb)</div>
+    </div>
+    <div class="cover-meta-row">
+      <div class="cover-meta-cell cover-meta-label">Carreras Atendidas:</div>
+      <div class="cover-meta-cell cover-meta-val">Ing. Civil · Ing. Industrial · Lic. en Negocios y Tecnologías · Ciencias Básicas</div>
+    </div>
+    <div class="cover-meta-row">
+      <div class="cover-meta-cell cover-meta-label">Normativa Vigente:</div>
+      <div class="cover-meta-cell cover-meta-val">2 días hábiles · Máx. 2 prórrogas · Cooldown 1 día hábil · Multa $20.00 MXN/día</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ÍNDICE ==================== -->
+<h1>Contenido del Manual</h1>
+<div class="toc">
+  <ol>
+    <li>Introducción y Arquitectura del Sistema</li>
+    <li>Requisitos e Inicio de la Aplicación</li>
+    <li>Inicio de Sesión, Roles y Permisos</li>
+    <li>Panel Principal (Dashboard de Módulos)</li>
+    <li>Guía Operativa por Módulo
+      <ul>
+        <li>5.1 Catálogo Bibliográfico y CRUD de Libros</li>
+        <li>5.2 Préstamos y Prórrogas (Ventanilla Express)</li>
+        <li>5.3 Devoluciones, Multas y Corte de Caja</li>
+        <li>5.4 Recepción, Sala y Cómputo</li>
+        <li>5.5 Padrón de Lectores, Constancia de No Adeudo y Reportes CACEI</li>
+        <li>5.6 Gestión de Cuentas de Operadores (Solo Jefatura)</li>
+      </ul>
+    </li>
+    <li>Resumen Rápido de Reglas de Negocio (Normativa FIT)</li>
+    <li>Datos de Prueba Precargados y Solución de Problemas Frecuentes</li>
+  </ol>
+</div>
+
+<!-- ==================== 1. INTRODUCCIÓN ==================== -->
+<h1>1. Introducción y Arquitectura del Sistema</h1>
+<p>
+  <strong>BiblioFIT</strong> es una aplicación de escritorio desarrollada en <strong>Java / JavaFX</strong> bajo el patrón
+  <strong>Modelo-Vista-Controlador (MVC)</strong> para digitalizar y controlar de forma integral los procesos diarios de la
+  Biblioteca de la Facultad de Ingeniería (FIT - UAT).
+</p>
+<p>
+  El sistema sustituye el control manual en papel mediante tarjetas consecutivas Dewey (<code>TARJ-XXXX</code>),
+  automatiza el cálculo de fechas de entrega en días hábiles, aplica alertas de semáforo por lector, calcula multas por
+  retraso, registra el acceso a sala y equipos de cómputo, y genera documentos oficiales listos para exportar o imprimir.
+</p>
+
+<div class="box box-info">
+  <div class="box-title">Base de Datos Dual (SQL Server + Respaldo Automático Local)</div>
+  Al iniciar, el sistema intenta conectarse a <strong>SQL Server</strong> (<code>localhost:1433</code>, base de datos
+  <code>BibliotecaFIT</code>). Si el servidor SQL no está encendido, <strong>BiblioFIT</strong> cambia automáticamente a la base
+  de datos local <code>DatosBiblioteca.accdb</code> mediante UCanAccess, creando las tablas (<code>Libros</code>,
+  <code>Usuarios</code>, <code>Prestamos</code>, <code>Multas</code>, <code>Accesos</code>, <code>Cuentas</code> y
+  <code>Cooldown</code>) si aún no existen. De esta manera el programa siempre funciona sin interrupciones.
+</div>
+
+<!-- ==================== 2. REQUISITOS E INICIO ==================== -->
+<h1>2. Requisitos e Inicio de la Aplicación</h1>
+<ul>
+  <li><strong>Sistema Operativo:</strong> Windows 10 o Windows 11 (64 bits).</li>
+  <li><strong>Entorno Java:</strong> JDK 11 o superior (probado en JDK 21) con JavaFX SDK configurado.</li>
+  <li><strong>Hardware Opcional:</strong> Lector de código de barras USB (compatible automáticamente con tecla <code>Enter</code> en ventanilla de préstamos, devoluciones y recepción) e impresora local.</li>
+</ul>
+
+<h3>Cómo ejecutar el programa</h3>
+<ol>
+  <li><strong>Desde Eclipse IDE:</strong> Abrir el proyecto <code>SistemaBibliotecaFIT</code>, ubicar la clase
+    <code>Principal.SistemaBibliotecaFIT.Ejecutor</code> (o <code>Cbiblioteca</code>) y seleccionar
+    <em>Run As → Java Application</em>.</li>
+  <li><strong>Desde acceso directo de Windows:</strong> Hacer doble clic en <code>EjecutarBiblioteca.bat</code> en la carpeta raíz del proyecto.</li>
+</ol>
+
+<!-- ==================== 3. LOGIN Y ROLES ==================== -->
+<h1 class="page-break">3. Inicio de Sesión, Roles y Permisos</h1>
+<p>
+  Al abrir <strong>BiblioFIT</strong> se muestra la pantalla de <strong>Iniciar Sesión</strong>. Cada operador debe ingresar su
+  usuario y contraseña registrados en la tabla <code>Cuentas</code>. Puede presionar el botón <strong>Entrar al Sistema ➔</strong>
+  o la tecla <code>Enter</code> en el campo de contraseña.
+</p>
+
+<div class="figure-box">
+  <img src="capturas/01_login.png" alt="Pantalla de Inicio de Sesión de BiblioFIT">
+  <div class="figure-caption">Figura 1. Pantalla de Inicio de Sesión con control de acceso por roles (Jefatura / Auxiliar).</div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Usuario</th>
+      <th>Contraseña</th>
+      <th>Operador</th>
+      <th>Rol Asignado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>admin</code></td>
+      <td><code>1234</code></td>
+      <td>Getsel Giadans</td>
+      <td><span class="pill pill-indigo">Jefatura</span></td>
+    </tr>
+    <tr>
+      <td><code>mostrador</code></td>
+      <td><code>1234</code></td>
+      <td>Mariana Rojas</td>
+      <td><span class="pill pill-green">Auxiliar</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Matriz de Permisos por Rol</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Operación / Módulo</th>
+      <th>Jefatura (<code>admin</code>)</th>
+      <th>Auxiliar (<code>mostrador</code>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Consultar catálogo, alta/edición de libros y apartar ejemplares</td>
+      <td>✅ Permitido</td>
+      <td>✅ Permitido</td>
+    </tr>
+    <tr>
+      <td>Registrar préstamos, aplicar prórrogas y emitir tickets</td>
+      <td>✅ Permitido</td>
+      <td>✅ Permitido</td>
+    </tr>
+    <tr>
+      <td>Procesar devoluciones, cobrar multas y generar corte de caja</td>
+      <td>✅ Permitido</td>
+      <td>✅ Permitido</td>
+    </tr>
+    <tr>
+      <td>Registrar accesos a sala/cómputo y emitir constancias/reportes</td>
+      <td>✅ Permitido</td>
+      <td>✅ Permitido</td>
+    </tr>
+    <tr>
+      <td><strong>Eliminar libros o eliminar lectores del padrón</strong></td>
+      <td>✅ Permitido</td>
+      <td>🔒 Deshabilitado</td>
+    </tr>
+    <tr>
+      <td><strong>Deshacer préstamos y condonar multas</strong></td>
+      <td>✅ Permitido</td>
+      <td>🔒 Deshabilitado</td>
+    </tr>
+    <tr>
+      <td><strong>Módulo Cuentas de Operadores (Alta/Edición/Baja)</strong></td>
+      <td>✅ Visible y Habilitado</td>
+      <td>🔒 Oculto / Restringido</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  Una vez iniciada la sesión, la barra superior muestra el indicador del operador activo (ej. <code>👤 Jefatura: Getsel Giadans</code>)
+  junto al botón rojo <strong>Cerrar Sesión</strong>, que devuelve de forma segura a la pantalla de acceso.
+</p>
+
+<!-- ==================== 4. DASHBOARD ==================== -->
+<h1 class="page-break">4. Panel Principal (Dashboard de Módulos)</h1>
+<p>
+  Tras autenticarse, el operador accede al <strong>Panel Principal de Gestión Bibliotecaria</strong>, organizado en tarjetas
+  visuales de acceso rápido:
+</p>
+
+<div class="figure-box">
+  <img src="capturas/02_dashboard.png" alt="Panel Principal de BiblioFIT">
+  <div class="figure-caption">Figura 2. Panel Principal (Dashboard) con los 6 módulos operativos, barra de sesión activa y normativa FIT vigente.</div>
+</div>
+<ul>
+  <li><strong>📖 Catálogo y CRUD:</strong> Búsqueda en tiempo real por carrera, Dewey o palabras clave y gestión de ejemplares.</li>
+  <li><strong>⚡ Préstamos y Prórrogas:</strong> Ventanilla express con escáner USB, semáforo de lector, validación de cooldown y tickets.</li>
+  <li><strong>💵 Devoluciones y Multas:</strong> Recepción de libros, cálculo automático de días hábiles de retraso, cobro y corte de caja.</li>
+  <li><strong>💻 Sala y Cómputo:</strong> Control de entrada de alumnos/docentes para consulta en sala o asignación de PC por horas.</li>
+  <li><strong>🎓 Lectores y Reportes:</strong> Padrón de usuarios, Constancia Oficial de No Adeudo y estadísticas institucionales CACEI.</li>
+  <li><strong>🔑 Cuentas Operadores (solo Jefatura):</strong> Administración de usuarios, contraseñas y roles de acceso al sistema.</li>
+</ul>
+<p>
+  Dentro de cada módulo existe el botón <strong>← Inicio</strong> en la esquina superior izquierda para volver al panel principal en cualquier momento.
+</p>
+
+<!-- ==================== 5. GUÍA POR MÓDULO ==================== -->
+<h1 class="page-break">5. Guía Operativa por Módulo</h1>
+
+<div class="module-card">
+  <div class="module-header">5.1 Catálogo Bibliográfico y CRUD de Libros</div>
+  <p>Permite localizar cualquier ejemplar del acervo y administrar su registro en la base de datos.</p>
+  <div class="figure-box">
+    <img src="capturas/03_catalogo.png" alt="Módulo Catálogo Bibliográfico y CRUD de Libros">
+    <div class="figure-caption">Figura 3. Catálogo Bibliográfico con filtros por carrera, búsqueda en tiempo real y formulario CRUD en la parte inferior.</div>
+  </div>
+  <ul>
+    <li><strong>Búsqueda en tiempo real:</strong> Escriba en el campo de búsqueda para filtrar al instante por título, autor, clasificación Dewey, palabras clave (ej. <em>suelos, concreto, simplex, incoterms</em>), folio de tarjeta, código de barras o ISBN.</li>
+    <li><strong>Filtros y ordenamiento:</strong> Filtre por carrera con el selector <em>Carrera</em> y ordene los resultados <em>Por Tarjeta, Por Título, Por Dewey o Por Carrera</em>.</li>
+    <li><strong>Apartado rápido:</strong> Seleccione un libro con estado <code>Disponible</code> y presione <strong>Apartar Seleccionado ➔</strong> para enviarlo automáticamente a la ventanilla de préstamos.</li>
+    <li><strong>Alta, Edición y Baja (CRUD):</strong> Al hacer clic en una fila se llenan los campos inferiores (Folio Tarjeta, Código de Barras, ISBN, Título, Autor, Carrera, Dewey, Estante y Palabras Clave). Use <strong>Nuevo</strong> para limpiar el formulario, <strong>💾 Guardar</strong> para insertar o actualizar el ejemplar en SQL, y <strong>🗑 Eliminar</strong> (solo Jefatura) para darlo de baja.</li>
+  </ul>
+</div>
+
+<div class="module-card page-break">
+  <div class="module-header">5.2 Préstamos y Prórrogas (Ventanilla Express)</div>
+  <p>Gestiona la salida de libros y las renovaciones aplicando automáticamente toda la normativa FIT.</p>
+  <div class="figure-box">
+    <img src="capturas/04_prestamos.png" alt="Módulo Préstamos y Prórrogas">
+    <div class="figure-caption">Figura 4. Ventanilla de Préstamos y Prórrogas con semáforo de lector, tabla de préstamos activos y ticket exportable/imprimible.</div>
+  </div>
+  <ol>
+    <li><strong>Validar Lector:</strong> Ingrese o escanee la matrícula (ej. <code>2021001</code>) y presione <code>Enter</code> o <strong>Validar Semáforo</strong>. El sistema mostrará el estado del lector:
+      <span class="pill pill-green">VERDE (Apto)</span>,
+      <span class="pill pill-yellow">AMARILLO (En límite)</span> o
+      <span class="pill pill-red">ROJO (Moroso / Bloqueado)</span>.
+    </li>
+    <li><strong>Registrar Préstamo:</strong> Ingrese o escanee el código de barras o folio de tarjeta (ej. <code>TARJ-0002</code> o <code>CIV-102</code>) y presione <code>Enter</code> o <strong>Registrar Préstamo</strong>. El sistema valida automáticamente:
+      <ul>
+        <li>Que el usuario no tenga multas pendientes ni exceda su límite (<strong>3 libros</strong> alumnos, <strong>5 libros</strong> docentes).</li>
+        <li>Que el ejemplar esté <code>Disponible</code> (bloquea libros marcados como <code>Solo Sala</code>).</li>
+        <li><strong>Regla de Cooldown:</strong> Si el lector devolvió un ejemplar del mismo ISBN ese mismo día, debe esperar <strong>1 día hábil</strong> para volver a solicitarlo.</li>
+      </ul>
+    </li>
+    <li><strong>Cálculo de fecha límite:</strong> Se asignan <strong>2 días hábiles</strong> saltando sábados y domingos (ejemplo: si se presta en viernes, la fecha límite se calcula automáticamente para el martes).</li>
+    <li><strong>Aplicar Prórroga:</strong> Seleccione un préstamo activo en la tabla y haga clic en <strong>+ Prórroga (+2 días)</strong>. No es necesario presentar el libro físico; se permiten máximo <strong>2 prórrogas</strong> por préstamo.</li>
+    <li><strong>Ticket y Exportación:</strong> Al seleccionar cualquier préstamo se muestra el ticket oficial en la parte inferior, con botones para <strong>💾 Exportar Ticket (.txt)</strong> y <strong>🖨 Imprimir Ticket</strong>.</li>
+  </ol>
+</div>
+
+<div class="module-card page-break">
+  <div class="module-header">5.3 Devoluciones, Multas y Corte de Caja</div>
+  <p>Controla el retorno de ejemplares, las sanciones económicas y la cuadratura de caja por turno.</p>
+  <div class="figure-box">
+    <img src="capturas/05_devoluciones.png" alt="Módulo Devoluciones, Multas y Corte de Caja">
+    <div class="figure-caption">Figura 5. Módulo de Devoluciones y Caja con cálculo automático de retraso, gestión de multas y corte de caja exportable.</div>
+  </div>
+  <ul>
+    <li><strong>Cálculo automático de retraso:</strong> Al escribir o escanear el folio/código del libro en el campo de devolución, el sistema busca el préstamo activo y calcula automáticamente los <strong>días hábiles transcurridos</strong> después de la fecha límite, mostrando el resumen en pantalla.</li>
+    <li><strong>Procesar Devolución:</strong> Presione <code>Enter</code> o <strong>Procesar Devolución</strong>. El ejemplar vuelve a estado <code>Disponible</code>, se libera el cupo del lector, se registra la fecha en la tabla <code>Cooldown</code> y, si hay días de retraso, se genera automáticamente una multa de <strong>$20.00 MXN por día hábil</strong> (cambiando el semáforo del lector a ROJO).</li>
+    <li><strong>Gestión de Multas:</strong> Seleccione una multa pendiente en la tabla y elija <strong>💵 Cobrar Multa</strong> (marca como <code>Pagada</code> y recalcula el semáforo) o <strong>Condonar Multa</strong> (exclusivo de Jefatura).</li>
+    <li><strong>Corte de Caja:</strong> Presione <strong>📊 Corte de Caja</strong> para generar el reporte financiero del turno (total cobrado, condonado y pendiente), listo para <strong>💾 Exportar Corte (.txt)</strong> o <strong>🖨 Imprimir Corte</strong>.</li>
+  </ul>
+</div>
+
+<div class="module-card page-break">
+  <div class="module-header">5.4 Recepción, Sala y Cómputo</div>
+  <p>Registra la asistencia diaria y el préstamo de equipos de cómputo de la biblioteca.</p>
+  <div class="figure-box">
+    <img src="capturas/06_accesos.png" alt="Módulo Recepción, Sala y Cómputo">
+    <div class="figure-caption">Figura 6. Control de Recepción, Sala y Cómputo con asignación de PC por horas y registro de sesiones activas.</div>
+  </div>
+  <ol>
+    <li>Capture o escanee la matrícula del estudiante o docente y seleccione el tipo de servicio: <strong>Consulta en Sala</strong> o <strong>Uso de Computadora</strong>.</li>
+    <li>Si es <em>Consulta en Sala</em>, el sistema asigna automáticamente <code>N/A (Sala)</code> y <code>0</code> horas. Si es <em>Uso de Computadora</em>, permite elegir el equipo (<code>PC-01</code> a <code>PC-10</code>) y las horas autorizadas (por defecto <code>2</code>).</li>
+    <li>Presione <code>Enter</code> o <strong>Registrar Entrada</strong> para iniciar la sesión (estado <code>En Sesión</code>).</li>
+    <li>Cuando el usuario se retire, seleccione su registro en la tabla y haga clic en <strong>Finalizar Sesión</strong> para liberar el equipo.</li>
+  </ol>
+</div>
+
+<div class="module-card page-break">
+  <div class="module-header">5.5 Padrón de Lectores, Constancia de No Adeudo y Reportes CACEI</div>
+  <p>Administra la base de alumnos/docentes y emite documentos oficiales para trámites escolares y acreditación.</p>
+  <div class="figure-box">
+    <img src="capturas/07_usuarios.png" alt="Módulo Padrón de Lectores y Reportes">
+    <div class="figure-caption">Figura 7. Padrón de Lectores con búsqueda en tiempo real, CRUD de usuarios, Constancia de No Adeudo y Reporte CACEI.</div>
+  </div>
+  <ul>
+    <li><strong>Búsqueda y CRUD de Lectores:</strong> Busque en tiempo real por matrícula, nombre, carrera o correo. Use el formulario inferior (Matrícula, Nombre, Tipo Alumno/Docente, Carrera, Correo) con <strong>Nuevo</strong>, <strong>💾 Guardar</strong> y <strong>🗑 Eliminar</strong> (solo Jefatura).</li>
+    <li><strong>Constancia Oficial de No Adeudo:</strong> Seleccione un lector y haga clic en <strong>📜 Emitir Constancia</strong>. El sistema verifica que tenga <code>0</code> préstamos activos y <code>$0.00</code> de adeudo; si cumple, genera el documento oficial para titulación; en caso contrario, indica los pendientes que bloquean la emisión.</li>
+    <li><strong>Reporte de Indicadores CACEI:</strong> Presione <strong>📊 Reporte CACEI</strong> para calcular estadísticas de acervo por carrera, préstamos activos, recaudación y afluencia a sala/cómputo.</li>
+    <li><strong>Exportar / Imprimir:</strong> Tanto la constancia como el reporte CACEI pueden guardarse con <strong>💾 Exportar Documento (.txt)</strong> o enviarse a impresora con <strong>🖨 Imprimir Documento</strong>.</li>
+  </ul>
+</div>
+
+<div class="module-card page-break">
+  <div class="module-header">5.6 Gestión de Cuentas de Operadores (Solo Jefatura)</div>
+  <p>Disponible exclusivamente para usuarios con rol <strong>Jefatura</strong> desde la tarjeta <em>Cuentas Operadores</em>.</p>
+  <div class="figure-box">
+    <img src="capturas/08_cuentas.png" alt="Módulo Cuentas de Operadores">
+    <div class="figure-caption">Figura 8. Panel de Cuentas de Operadores exclusivo de Jefatura para alta, edición y baja de usuarios del sistema.</div>
+  </div>
+  <ul>
+    <li>Permite buscar cuentas en tiempo real, ordenarlas por usuario, nombre o rol, crear nuevos operadores (<code>Jefatura</code> o <code>Auxiliar</code>), actualizar contraseñas y eliminar cuentas obsoletas.</li>
+    <li><strong>Protección de seguridad:</strong> El sistema impide eliminar la cuenta que tiene la sesión iniciada actualmente.</li>
+  </ul>
+</div>
+
+<!-- ==================== 6. REGLAS DE NEGOCIO ==================== -->
+<h1 class="page-break">6. Resumen de Reglas de Negocio (Normativa FIT)</h1>
+<table>
+  <thead>
+    <tr>
+      <th>Regla</th>
+      <th>Descripción Operativa en BiblioFIT</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Identificación Dewey y Tarjeta</strong></td>
+      <td>Cada ejemplar cuenta con clasificación Dewey, código de barras, ISBN y un folio de tarjeta único consecutivo (<code>TARJ-XXXX</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>Plazo de Préstamo</strong></td>
+      <td><strong>2 días hábiles</strong> (no cuentan sábados ni domingos). Un libro retirado en viernes se devuelve el martes.</td>
+    </tr>
+    <tr>
+      <td><strong>Prórrogas / Renovaciones</strong></td>
+      <td>Máximo <strong>2 prórrogas</strong> por préstamo (+2 días hábiles cada una). Se tramita únicamente con la matrícula del lector.</td>
+    </tr>
+    <tr>
+      <td><strong>Periodo de Espera (Cooldown)</strong></td>
+      <td>Tras devolver un título, debe transcurrir al menos <strong>1 día hábil</strong> para que el mismo lector pueda volver a solicitar ese ISBN.</td>
+    </tr>
+    <tr>
+      <td><strong>Límite de Libros</strong></td>
+      <td>Alumnos: hasta <strong>3 libros</strong> simultáneos. Docentes: hasta <strong>5 libros</strong> simultáneos.</td>
+    </tr>
+    <tr>
+      <td><strong>Material de Reserva</strong></td>
+      <td>Los ejemplares con estado <code>Solo Sala</code> no pueden salir a préstamo externo.</td>
+    </tr>
+    <tr>
+      <td><strong>Tarifa de Multa</strong></td>
+      <td><strong>$20.00 MXN</strong> por cada día hábil de retraso. Un adeudo mayor a $0.00 cambia el semáforo a <strong>ROJO</strong> y bloquea nuevos préstamos.</td>
+    </tr>
+    <tr>
+      <td><strong>Constancia de No Adeudo</strong></td>
+      <td>Solo se emite cuando el lector registra <code>0</code> libros prestados y <code>$0.00</code> en multas pendientes.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== 7. DATOS DE PRUEBA Y SOPORTE ==================== -->
+<h1>7. Datos de Prueba Precargados y Solución de Problemas</h1>
+
+<h2>Casos de prueba listos para demostración</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Matrícula / Folio</th>
+      <th>Descripción</th>
+      <th>Comportamiento Esperado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>2022001</code> (Mariana Tovar)</td>
+      <td>Alumna · 0 préstamos · $0.00 adeudo</td>
+      <td><span class="pill pill-green">VERDE (Apto)</span> — Puede pedir libros y emitir Constancia de No Adeudo.</td>
+    </tr>
+    <tr>
+      <td><code>2022002</code> (Luis García)</td>
+      <td>Alumno · 3 de 3 libros prestados</td>
+      <td><span class="pill pill-yellow">AMARILLO (Límite)</span> — Bloqueado para nuevos préstamos hasta devolver un libro.</td>
+    </tr>
+    <tr>
+      <td><code>2021002</code> (Carlos Garza)</td>
+      <td>Alumno · Multa pendiente de $40.00</td>
+      <td><span class="pill pill-red">ROJO (Moroso)</span> — Bloqueado hasta cobrar o condonar su multa en Caja.</td>
+    </tr>
+    <tr>
+      <td><code>DOC-101</code> (Roberto Morales)</td>
+      <td>Docente · Límite de 5 libros</td>
+      <td><span class="pill pill-green">VERDE (Apto)</span> — Permite probar préstamos con cupo docente.</td>
+    </tr>
+    <tr>
+      <td><code>TARJ-0002</code> / <code>CIV-102</code></td>
+      <td>Mecánica de Suelos (Disponible)</td>
+      <td>Ejemplar listo para registrar un nuevo préstamo de prueba.</td>
+    </tr>
+    <tr>
+      <td><code>TARJ-0005</code> / <code>CIV-RES-01</code></td>
+      <td>Normas Técnicas (Solo Sala)</td>
+      <td>Muestra alerta de restricción de material de reserva (RN-03).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Solución de problemas frecuentes</h2>
+<div class="box box-warn">
+  <div class="box-title">1. La aplicación no abre desde Eclipse o marca error de JavaFX</div>
+  Verifique que en <em>Run Configurations → Arguments → VM Arguments</em> esté configurado <code>--module-path</code> apuntando a la carpeta <code>lib</code> de JavaFX SDK y <code>--add-modules javafx.controls,javafx.fxml</code>, o ejecute el proyecto mediante Maven / <code>EjecutarBiblioteca.bat</code>.
+</div>
+<div class="box box-tip">
+  <div class="box-title">2. No aparece el botón "Cuentas Operadores" o botones de Eliminar / Condonar</div>
+  Esto es normal si inició sesión con la cuenta <code>mostrador</code> (rol <strong>Auxiliar</strong>). Cierre sesión desde la barra superior e inicie con <code>admin</code> / <code>1234</code> (rol <strong>Jefatura</strong>).
+</div>
+<div class="box box-info">
+  <div class="box-title">3. ¿Dónde se guardan los archivos exportados?</div>
+  Al presionar cualquiera de los botones <strong>💾 Exportar (.txt)</strong>, se abre un cuadro de diálogo de Windows donde el operador elige la carpeta exacta (Escritorio, Documentos, USB, etc.) donde desea guardar el comprobante o reporte.
+</div>
+
+<div class="footer-note">
+  BiblioFIT · Sistema Integral de Apartado y Biblioteca · Facultad de Ingeniería (FIT - UAT) · Manual de Usuario
+</div>
+
+</body>
+</html>
