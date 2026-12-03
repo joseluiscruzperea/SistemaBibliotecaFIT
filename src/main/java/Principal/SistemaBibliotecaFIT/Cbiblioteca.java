@@ -56,7 +56,7 @@ public class Cbiblioteca extends javafx.application.Application {
 
     public static void cargadedatos() {
         inicializarArchivoSQLSiNoExiste();
-        asegurarTablaCuentas();
+        asegurarTablasExtra();
 
         Conexion_SQL conexion = new Conexion_SQL("localhost:1433", "BibliotecaFIT", "sa", "12345");
         BaseDatos bd = new BaseDatos(conexion.getConexion());
@@ -97,7 +97,8 @@ public class Cbiblioteca extends javafx.application.Application {
             }
 
             for (String[] d : datosAccesos) {
-                RegistroAcceso nodo = new RegistroAcceso(d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8]);
+                String salida = (d.length > 9 && d[9] != null && !d[9].isEmpty()) ? d[9] : "En curso";
+                RegistroAcceso nodo = new RegistroAcceso(d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8], salida);
                 listaaccesos.agregar(nodo);
             }
 
@@ -112,7 +113,7 @@ public class Cbiblioteca extends javafx.application.Application {
         conexion.cerrarConexion();
     }
 
-    private static void asegurarTablaCuentas() {
+    private static void asegurarTablasExtra() {
         File archivo = new File("DatosBiblioteca.accdb");
         if (!archivo.exists()) {
             return;
@@ -130,10 +131,44 @@ public class Cbiblioteca extends javafx.application.Application {
                     bd.insertar("Cuentas", "Usuario, Password, Nombre, Rol",
                             new String[] { "mostrador", "1234", "Mariana Rojas", "Auxiliar" });
                 }
+
+                if (!existeTabla(con, "Cooldown")) {
+                    st.execute("CREATE TABLE Cooldown (Clave TEXT(60) PRIMARY KEY, Matricula TEXT(20), Isbn TEXT(30), FechaDevolucion TEXT(20))");
+                }
+
+                // Asegurar columna FechaHoraSalida en Accesos
+                if (!existeColumna(con, "Accesos", "FechaHoraSalida")) {
+                    st.execute("ALTER TABLE Accesos ADD COLUMN FechaHoraSalida TEXT(30)");
+                    st.execute("UPDATE Accesos SET FechaHoraSalida = 'En curso' WHERE FechaHoraSalida IS NULL");
+                }
+
+                // Asegurar matrícula de ejemplo UAT 2223390043 en Usuarios (sin carrera específica)
+                BaseDatos bdCheck = new BaseDatos(con);
+                if (bdCheck.consultar("Usuarios", "Matricula", "Matricula = '2223390043'").isEmpty()) {
+                    bdCheck.insertar("Usuarios",
+                            "Matricula, Nombre, Tipo, Carrera, Correo, PrestamosActivos, LimiteLibros, Adeudo, Semaforo",
+                            new String[] { "2223390043", "José Luis Cruz Perea", "Alumno", "General",
+                                    "a2223390043@alumnos.uat.edu.mx", "0", "3", "0.00", "VERDE (Apto)" });
+                } else {
+                    bdCheck.modificar("Usuarios", "Carrera", "General", "Matricula = '2223390043'");
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    private static boolean existeColumna(Connection con, String nombreTabla, String nombreColumna) {
+        try (ResultSet rs = con.getMetaData().getColumns(null, null, null, null)) {
+            while (rs.next()) {
+                if (nombreTabla.equalsIgnoreCase(rs.getString("TABLE_NAME"))
+                        && nombreColumna.equalsIgnoreCase(rs.getString("COLUMN_NAME"))) {
+                    return true;
+                }
+            }
+        } catch (Exception e) {
+        }
+        return false;
     }
 
     private static boolean existeTabla(Connection con, String nombreTabla) {
@@ -162,12 +197,14 @@ public class Cbiblioteca extends javafx.application.Application {
                 st.execute("CREATE TABLE Usuarios (Matricula TEXT(20) PRIMARY KEY, Nombre TEXT(120), Tipo TEXT(30), Carrera TEXT(80), Correo TEXT(100), PrestamosActivos TEXT(10), LimiteLibros TEXT(10), Adeudo TEXT(20), Semaforo TEXT(40))");
                 st.execute("CREATE TABLE Prestamos (IdPrestamo TEXT(30) PRIMARY KEY, Matricula TEXT(20), NombreUsuario TEXT(120), FolioTarjeta TEXT(20), TituloLibro TEXT(150), FechaPrestamo TEXT(20), FechaLimite TEXT(20), Prorrogas TEXT(10), Estado TEXT(40))");
                 st.execute("CREATE TABLE Multas (IdMulta TEXT(30) PRIMARY KEY, IdPrestamo TEXT(30), Matricula TEXT(20), NombreUsuario TEXT(120), Monto TEXT(20), Fecha TEXT(20), Motivo TEXT(200), Estado TEXT(30))");
-                st.execute("CREATE TABLE Accesos (IdAcceso TEXT(30) PRIMARY KEY, Matricula TEXT(20), NombreUsuario TEXT(120), Carrera TEXT(80), TipoServicio TEXT(60), Computadora TEXT(20), Horas TEXT(10), FechaHoraEntrada TEXT(30), Estado TEXT(30))");
+                st.execute("CREATE TABLE Accesos (IdAcceso TEXT(30) PRIMARY KEY, Matricula TEXT(20), NombreUsuario TEXT(120), Carrera TEXT(80), TipoServicio TEXT(60), Computadora TEXT(20), Horas TEXT(10), FechaHoraEntrada TEXT(30), Estado TEXT(30), FechaHoraSalida TEXT(30))");
                 st.execute("CREATE TABLE Cuentas (Usuario TEXT(40) PRIMARY KEY, Password TEXT(60), Nombre TEXT(100), Rol TEXT(30))");
+                st.execute("CREATE TABLE Cooldown (Clave TEXT(60) PRIMARY KEY, Matricula TEXT(20), Isbn TEXT(30), FechaDevolucion TEXT(20))");
 
                 BaseDatos bd = new BaseDatos(con);
 
                 String[][] usuarios = {
+                    {"2223390043", "José Luis Cruz Perea", "Alumno", "General", "a2223390043@alumnos.uat.edu.mx", "0", "3", "0.00", "VERDE (Apto)"},
                     {"2021001", "Juan Pérez Ramos", "Alumno", "Ingeniería Civil", "juan.perez@uat.edu.mx", "1", "3", "0.00", "VERDE (Apto)"},
                     {"2021002", "Carlos Garza López", "Alumno", "Ingeniería Civil", "carlos.garza@uat.edu.mx", "0", "3", "40.00", "ROJO (Moroso)"},
                     {"2022001", "Mariana Tovar Méndez", "Alumno", "Ingeniería Industrial", "mariana.tovar@uat.edu.mx", "0", "3", "0.00", "VERDE (Apto)"},
@@ -219,12 +256,12 @@ public class Cbiblioteca extends javafx.application.Application {
                         new String[] {"MUL-0001", "PR-2026-HIST", "2021002", "Carlos Garza López", "40.00", "16/11/2026", "Retraso de 2 días hábiles en Diseño de Estructuras ($20/día)", "Pendiente"});
 
                 String[][] accesos = {
-                    {"ACC-0001", "2021001", "Juan Pérez Ramos", "Ingeniería Civil", "Uso de Computadora", "PC-04", "2", "19/11/2026 09:00", "En Sesión"},
-                    {"ACC-0002", "2022001", "Mariana Tovar Méndez", "Ingeniería Industrial", "Consulta en Sala", "N/A (Sala)", "0", "19/11/2026 09:30", "En Sesión"},
-                    {"ACC-0003", "2023001", "Sofía Mendoza Ríos", "Lic. en Negocios y Tecnologías", "Uso de Computadora", "PC-07", "1", "19/11/2026 10:00", "En Sesión"}
+                    {"ACC-0001", "2021001", "Juan Pérez Ramos", "Ingeniería Civil", "Uso de Computadora", "PC-04", "2", "19/11/2026 09:00", "En Sesión", "En curso"},
+                    {"ACC-0002", "2022001", "Mariana Tovar Méndez", "Ingeniería Industrial", "Consulta en Sala", "N/A (Sala)", "0", "19/11/2026 09:30", "En Sesión", "En curso"},
+                    {"ACC-0003", "2023001", "Sofía Mendoza Ríos", "Lic. en Negocios y Tecnologías", "Uso de Computadora", "PC-07", "1", "19/11/2026 10:00", "En Sesión", "En curso"}
                 };
                 for (String[] a : accesos) {
-                    bd.insertar("Accesos", "IdAcceso, Matricula, NombreUsuario, Carrera, TipoServicio, Computadora, Horas, FechaHoraEntrada, Estado", a);
+                    bd.insertar("Accesos", "IdAcceso, Matricula, NombreUsuario, Carrera, TipoServicio, Computadora, Horas, FechaHoraEntrada, Estado, FechaHoraSalida", a);
                 }
 
                 bd.insertar("Cuentas", "Usuario, Password, Nombre, Rol",

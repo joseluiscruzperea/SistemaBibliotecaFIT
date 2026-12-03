@@ -15,6 +15,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 public class Cvista {
@@ -54,7 +55,25 @@ public class Cvista {
     @FXML
     Button btnIniciarSesion;
 
-    // 1. Inicio
+    // 1. Inicio (Recepción Express + Trámites)
+    @FXML
+    TextField txtMatriculaInicio;
+    @FXML
+    Button btnDarAccesoInicio;
+    @FXML
+    Button btnRegistrarSalidaInicio;
+    @FXML
+    Button btnLimpiarAlumnoInicio;
+    @FXML
+    Label lblErrorAccesoInicio;
+    @FXML
+    HBox boxAlumnoActivo;
+    @FXML
+    Label lblAlumnoActivoInfo;
+    @FXML
+    Label lblAlumnoActivoSemaforo;
+    @FXML
+    Label lblPaso2Titulo;
     @FXML
     Button btnIrCatalogo;
     @FXML
@@ -70,7 +89,7 @@ public class Cvista {
     @FXML
     Button btnIrCuentas;
 
-    // 2. Panel de Catálogo y Apartado
+    // 2. Panel de Catálogo y CRUD de Libros
     @FXML
     Button btnVolverCatalogo;
     @FXML
@@ -104,6 +123,30 @@ public class Cvista {
     @FXML
     TableColumn<Libro, String> colLectorActual;
     @FXML
+    TextField txtCrudFolio;
+    @FXML
+    TextField txtCrudCodigo;
+    @FXML
+    TextField txtCrudIsbn;
+    @FXML
+    TextField txtCrudTitulo;
+    @FXML
+    TextField txtCrudAutor;
+    @FXML
+    ComboBox<String> CcrudCarrera;
+    @FXML
+    TextField txtCrudDewey;
+    @FXML
+    TextField txtCrudEstante;
+    @FXML
+    TextField txtCrudPalabras;
+    @FXML
+    Button btnNuevoLibro;
+    @FXML
+    Button btnGuardarLibro;
+    @FXML
+    Button btnEliminarLibro;
+    @FXML
     TextArea txtDetalleLibro;
 
     // 3. Panel de Préstamos y Prórrogas
@@ -123,6 +166,8 @@ public class Cvista {
     Button btnDeshacerPrestamo;
     @FXML
     Label lblSemaforoUsuario;
+    @FXML
+    TextField txtBuscarPrestamo;
     @FXML
     ComboBox<String> CordenarPrestamos;
     @FXML
@@ -146,6 +191,10 @@ public class Cvista {
     @FXML
     TableColumn<Prestamo, String> colEstadoPrestamo;
     @FXML
+    Button btnExportarTicket;
+    @FXML
+    Button btnImprimirTicket;
+    @FXML
     TextArea txtTicketPrestamo;
 
     // 4. Panel de Devoluciones y Multas
@@ -163,6 +212,8 @@ public class Cvista {
     Button btnCondonarMulta;
     @FXML
     Button btnCorteCaja;
+    @FXML
+    Label lblInfoDevolucion;
     @FXML
     TableView<Multa> Tmultas;
     @FXML
@@ -182,6 +233,10 @@ public class Cvista {
     @FXML
     TableColumn<Multa, String> colEstadoMulta;
     @FXML
+    Button btnExportarCorte;
+    @FXML
+    Button btnImprimirCorte;
+    @FXML
     TextArea txtDetalleMultaCorte;
 
     // 5. Panel de Recepción, Sala y Cómputo
@@ -199,6 +254,10 @@ public class Cvista {
     Button btnRegistrarAcceso;
     @FXML
     Button btnFinalizarAcceso;
+    @FXML
+    ComboBox<String> CcarreraAcceso;
+    @FXML
+    Button btnActualizarCarreraAcceso;
     @FXML
     TableView<RegistroAcceso> Taccesos;
     @FXML
@@ -218,11 +277,15 @@ public class Cvista {
     @FXML
     TableColumn<RegistroAcceso, String> colEntradaAcceso;
     @FXML
+    TableColumn<RegistroAcceso, String> colSalidaAcceso;
+    @FXML
     TableColumn<RegistroAcceso, String> colEstadoAcceso;
 
     // 6. Panel de Padrón de Lectores y Reportes
     @FXML
     Button btnVolverUsuarios;
+    @FXML
+    TextField txtBuscarUsuario;
     @FXML
     ComboBox<String> CordenarUsuarios;
     @FXML
@@ -250,9 +313,29 @@ public class Cvista {
     @FXML
     TableColumn<Usuario, String> colSemaforoUsuario;
     @FXML
+    TextField txtCrudMatricula;
+    @FXML
+    TextField txtCrudNombre;
+    @FXML
+    ComboBox<String> CcrudTipoUsuario;
+    @FXML
+    ComboBox<String> CcrudCarreraUsuario;
+    @FXML
+    TextField txtCrudCorreo;
+    @FXML
+    Button btnNuevoUsuario;
+    @FXML
+    Button btnGuardarUsuario;
+    @FXML
+    Button btnEliminarUsuario;
+    @FXML
+    Button btnExportarReporte;
+    @FXML
+    Button btnImprimirReporte;
+    @FXML
     TextArea txtReporteUsuario;
 
-    // 7. Panel de Cuentas de Operadores (Jefatura)
+    // 7. Panel de Cuentas de Operadores
     @FXML
     Button btnVolverCuentas;
     @FXML
@@ -303,6 +386,16 @@ public class Cvista {
     public Label getLblErrorLogin() { return lblErrorLogin; }
     public Button getBtnIniciarSesion() { return btnIniciarSesion; }
 
+    public TextField getTxtMatriculaInicio() { return txtMatriculaInicio; }
+    public Button getBtnDarAccesoInicio() { return btnDarAccesoInicio; }
+    public Button getBtnRegistrarSalidaInicio() { return btnRegistrarSalidaInicio; }
+    public Button getBtnLimpiarAlumnoInicio() { return btnLimpiarAlumnoInicio; }
+    public Label getLblErrorAccesoInicio() { return lblErrorAccesoInicio; }
+    public HBox getBoxAlumnoActivo() { return boxAlumnoActivo; }
+    public Label getLblAlumnoActivoInfo() { return lblAlumnoActivoInfo; }
+    public Label getLblAlumnoActivoSemaforo() { return lblAlumnoActivoSemaforo; }
+    public Label getLblPaso2Titulo() { return lblPaso2Titulo; }
+
     public Button getBtnIrCatalogo() { return btnIrCatalogo; }
     public Button getBtnIrPrestamos() { return btnIrPrestamos; }
     public Button getBtnIrDevoluciones() { return btnIrDevoluciones; }
@@ -327,6 +420,18 @@ public class Cvista {
     public TableColumn<Libro, String> getColEstanteLibro() { return colEstanteLibro; }
     public TableColumn<Libro, String> getColEstadoLibro() { return colEstadoLibro; }
     public TableColumn<Libro, String> getColLectorActual() { return colLectorActual; }
+    public TextField getTxtCrudFolio() { return txtCrudFolio; }
+    public TextField getTxtCrudCodigo() { return txtCrudCodigo; }
+    public TextField getTxtCrudIsbn() { return txtCrudIsbn; }
+    public TextField getTxtCrudTitulo() { return txtCrudTitulo; }
+    public TextField getTxtCrudAutor() { return txtCrudAutor; }
+    public ComboBox<String> getCcrudCarrera() { return CcrudCarrera; }
+    public TextField getTxtCrudDewey() { return txtCrudDewey; }
+    public TextField getTxtCrudEstante() { return txtCrudEstante; }
+    public TextField getTxtCrudPalabras() { return txtCrudPalabras; }
+    public Button getBtnNuevoLibro() { return btnNuevoLibro; }
+    public Button getBtnGuardarLibro() { return btnGuardarLibro; }
+    public Button getBtnEliminarLibro() { return btnEliminarLibro; }
     public TextArea getTxtDetalleLibro() { return txtDetalleLibro; }
 
     public Button getBtnVolverPrestamos() { return btnVolverPrestamos; }
@@ -337,6 +442,7 @@ public class Cvista {
     public Button getBtnAplicarProrroga() { return btnAplicarProrroga; }
     public Button getBtnDeshacerPrestamo() { return btnDeshacerPrestamo; }
     public Label getLblSemaforoUsuario() { return lblSemaforoUsuario; }
+    public TextField getTxtBuscarPrestamo() { return txtBuscarPrestamo; }
     public ComboBox<String> getCordenarPrestamos() { return CordenarPrestamos; }
     public TableView<Prestamo> getTprestamos() { return Tprestamos; }
     public TableColumn<Prestamo, String> getColIdPrestamo() { return colIdPrestamo; }
@@ -348,6 +454,8 @@ public class Cvista {
     public TableColumn<Prestamo, String> getColFechaLimite() { return colFechaLimite; }
     public TableColumn<Prestamo, String> getColProrrogas() { return colProrrogas; }
     public TableColumn<Prestamo, String> getColEstadoPrestamo() { return colEstadoPrestamo; }
+    public Button getBtnExportarTicket() { return btnExportarTicket; }
+    public Button getBtnImprimirTicket() { return btnImprimirTicket; }
     public TextArea getTxtTicketPrestamo() { return txtTicketPrestamo; }
 
     public Button getBtnVolverDevoluciones() { return btnVolverDevoluciones; }
@@ -357,6 +465,7 @@ public class Cvista {
     public Button getBtnCobrarMulta() { return btnCobrarMulta; }
     public Button getBtnCondonarMulta() { return btnCondonarMulta; }
     public Button getBtnCorteCaja() { return btnCorteCaja; }
+    public Label getLblInfoDevolucion() { return lblInfoDevolucion; }
     public TableView<Multa> getTmultas() { return Tmultas; }
     public TableColumn<Multa, String> getColIdMulta() { return colIdMulta; }
     public TableColumn<Multa, String> getColPrestamoMulta() { return colPrestamoMulta; }
@@ -366,6 +475,8 @@ public class Cvista {
     public TableColumn<Multa, String> getColFechaMulta() { return colFechaMulta; }
     public TableColumn<Multa, String> getColMotivoMulta() { return colMotivoMulta; }
     public TableColumn<Multa, String> getColEstadoMulta() { return colEstadoMulta; }
+    public Button getBtnExportarCorte() { return btnExportarCorte; }
+    public Button getBtnImprimirCorte() { return btnImprimirCorte; }
     public TextArea getTxtDetalleMultaCorte() { return txtDetalleMultaCorte; }
 
     public Button getBtnVolverAccesos() { return btnVolverAccesos; }
@@ -375,6 +486,8 @@ public class Cvista {
     public TextField getTxtHorasPc() { return txtHorasPc; }
     public Button getBtnRegistrarAcceso() { return btnRegistrarAcceso; }
     public Button getBtnFinalizarAcceso() { return btnFinalizarAcceso; }
+    public ComboBox<String> getCcarreraAcceso() { return CcarreraAcceso; }
+    public Button getBtnActualizarCarreraAcceso() { return btnActualizarCarreraAcceso; }
     public TableView<RegistroAcceso> getTaccesos() { return Taccesos; }
     public TableColumn<RegistroAcceso, String> getColIdAcceso() { return colIdAcceso; }
     public TableColumn<RegistroAcceso, String> getColMatAcceso() { return colMatAcceso; }
@@ -384,9 +497,11 @@ public class Cvista {
     public TableColumn<RegistroAcceso, String> getColPcAcceso() { return colPcAcceso; }
     public TableColumn<RegistroAcceso, String> getColHorasAcceso() { return colHorasAcceso; }
     public TableColumn<RegistroAcceso, String> getColEntradaAcceso() { return colEntradaAcceso; }
+    public TableColumn<RegistroAcceso, String> getColSalidaAcceso() { return colSalidaAcceso; }
     public TableColumn<RegistroAcceso, String> getColEstadoAcceso() { return colEstadoAcceso; }
 
     public Button getBtnVolverUsuarios() { return btnVolverUsuarios; }
+    public TextField getTxtBuscarUsuario() { return txtBuscarUsuario; }
     public ComboBox<String> getCordenarUsuarios() { return CordenarUsuarios; }
     public Button getBtnEmitirConstancia() { return btnEmitirConstancia; }
     public Button getBtnReporteEstadisticas() { return btnReporteEstadisticas; }
@@ -400,6 +515,16 @@ public class Cvista {
     public TableColumn<Usuario, String> getColLimiteUsuario() { return colLimiteUsuario; }
     public TableColumn<Usuario, String> getColAdeudoUsuario() { return colAdeudoUsuario; }
     public TableColumn<Usuario, String> getColSemaforoUsuario() { return colSemaforoUsuario; }
+    public TextField getTxtCrudMatricula() { return txtCrudMatricula; }
+    public TextField getTxtCrudNombre() { return txtCrudNombre; }
+    public ComboBox<String> getCcrudTipoUsuario() { return CcrudTipoUsuario; }
+    public ComboBox<String> getCcrudCarreraUsuario() { return CcrudCarreraUsuario; }
+    public TextField getTxtCrudCorreo() { return txtCrudCorreo; }
+    public Button getBtnNuevoUsuario() { return btnNuevoUsuario; }
+    public Button getBtnGuardarUsuario() { return btnGuardarUsuario; }
+    public Button getBtnEliminarUsuario() { return btnEliminarUsuario; }
+    public Button getBtnExportarReporte() { return btnExportarReporte; }
+    public Button getBtnImprimirReporte() { return btnImprimirReporte; }
     public TextArea getTxtReporteUsuario() { return txtReporteUsuario; }
 
     public Button getBtnVolverCuentas() { return btnVolverCuentas; }

@@ -12,9 +12,16 @@ public class RegistroAcceso {
     private String horas;
     private String fechaHoraEntrada;
     private String estado;
+    private String fechaHoraSalida;
 
     public RegistroAcceso(String idAcceso, String matricula, String nombreUsuario, String carrera,
             String tipoServicio, String computadora, String horas, String fechaHoraEntrada, String estado) {
+        this(idAcceso, matricula, nombreUsuario, carrera, tipoServicio, computadora, horas, fechaHoraEntrada, estado, "En curso");
+    }
+
+    public RegistroAcceso(String idAcceso, String matricula, String nombreUsuario, String carrera,
+            String tipoServicio, String computadora, String horas, String fechaHoraEntrada, String estado,
+            String fechaHoraSalida) {
         super();
         this.idAcceso = idAcceso;
         this.matricula = matricula;
@@ -25,6 +32,7 @@ public class RegistroAcceso {
         this.horas = horas;
         this.fechaHoraEntrada = fechaHoraEntrada;
         this.estado = estado;
+        this.fechaHoraSalida = (fechaHoraSalida == null || fechaHoraSalida.isEmpty()) ? "En curso" : fechaHoraSalida;
     }
 
     public String getIdAcceso() { return idAcceso; }
@@ -53,6 +61,9 @@ public class RegistroAcceso {
 
     public String getEstado() { return estado; }
     public void setEstado(String estado) { this.estado = estado; }
+
+    public String getFechaHoraSalida() { return fechaHoraSalida; }
+    public void setFechaHoraSalida(String fechaHoraSalida) { this.fechaHoraSalida = fechaHoraSalida; }
 
     @Override
     public int hashCode() {

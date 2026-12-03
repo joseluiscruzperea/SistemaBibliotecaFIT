@@ -83,7 +83,8 @@ CREATE TABLE Accesos (
     Computadora      VARCHAR(20)  NOT NULL,
     Horas            VARCHAR(10)  NOT NULL,
     FechaHoraEntrada VARCHAR(30)  NOT NULL,
-    Estado           VARCHAR(30)  NOT NULL
+    Estado           VARCHAR(30)  NOT NULL,
+    FechaHoraSalida  VARCHAR(30)  NOT NULL
 );
 GO
 
@@ -92,6 +93,14 @@ CREATE TABLE Cuentas (
     Password VARCHAR(60)  NOT NULL,
     Nombre   VARCHAR(100) NOT NULL,
     Rol      VARCHAR(30)  NOT NULL
+);
+GO
+
+CREATE TABLE Cooldown (
+    Clave           VARCHAR(60) NOT NULL PRIMARY KEY,
+    Matricula       VARCHAR(20) NOT NULL,
+    Isbn            VARCHAR(30) NOT NULL,
+    FechaDevolucion VARCHAR(20) NOT NULL
 );
 GO
 
@@ -120,7 +129,7 @@ FROM Multas;
 GO
 
 CREATE VIEW ConsultaAccesos AS
-SELECT IdAcceso, Matricula, NombreUsuario, Carrera, TipoServicio, Computadora, Horas, FechaHoraEntrada, Estado
+SELECT IdAcceso, Matricula, NombreUsuario, Carrera, TipoServicio, Computadora, Horas, FechaHoraEntrada, Estado, FechaHoraSalida
 FROM Accesos;
 GO
 
@@ -129,11 +138,17 @@ SELECT Usuario, Password, Nombre, Rol
 FROM Cuentas;
 GO
 
+CREATE VIEW ConsultaCooldown AS
+SELECT Clave, Matricula, Isbn, FechaDevolucion
+FROM Cooldown;
+GO
+
 -- =================================================================================================
 -- 3. INSERCIÓN DE DATOS INICIALES DEL ACERVO Y PADRÓN FIT
 -- =================================================================================================
 
 INSERT INTO Usuarios (Matricula, Nombre, Tipo, Carrera, Correo, PrestamosActivos, LimiteLibros, Adeudo, Semaforo) VALUES
+('2223390043', 'José Luis Cruz Perea',       'Alumno',  'General',                        'a2223390043@alumnos.uat.edu.mx','0', '3', '0.00',  'VERDE (Apto)'),
 ('2021001', 'Juan Pérez Ramos',             'Alumno',  'Ingeniería Civil',               'juan.perez@uat.edu.mx',         '1', '3', '0.00',  'VERDE (Apto)'),
 ('2021002', 'Carlos Garza López',           'Alumno',  'Ingeniería Civil',               'carlos.garza@uat.edu.mx',       '0', '3', '40.00', 'ROJO (Moroso)'),
 ('2022001', 'Mariana Tovar Méndez',         'Alumno',  'Ingeniería Industrial',          'mariana.tovar@uat.edu.mx',      '0', '3', '0.00',  'VERDE (Apto)'),
@@ -176,10 +191,10 @@ INSERT INTO Multas (IdMulta, IdPrestamo, Matricula, NombreUsuario, Monto, Fecha,
 ('MUL-0001', 'PR-2026-HIST', '2021002', 'Carlos Garza López', '40.00', '16/11/2026', 'Retraso de 2 días hábiles en Diseño de Estructuras ($20/día)', 'Pendiente');
 GO
 
-INSERT INTO Accesos (IdAcceso, Matricula, NombreUsuario, Carrera, TipoServicio, Computadora, Horas, FechaHoraEntrada, Estado) VALUES
-('ACC-0001', '2021001', 'Juan Pérez Ramos',     'Ingeniería Civil',               'Uso de Computadora', 'PC-04',      '2', '19/11/2026 09:00', 'En Sesión'),
-('ACC-0002', '2022001', 'Mariana Tovar Méndez', 'Ingeniería Industrial',          'Consulta en Sala',   'N/A (Sala)', '0', '19/11/2026 09:30', 'En Sesión'),
-('ACC-0003', '2023001', 'Sofía Mendoza Ríos',   'Lic. en Negocios y Tecnologías', 'Uso de Computadora', 'PC-07',      '1', '19/11/2026 10:00', 'En Sesión');
+INSERT INTO Accesos (IdAcceso, Matricula, NombreUsuario, Carrera, TipoServicio, Computadora, Horas, FechaHoraEntrada, Estado, FechaHoraSalida) VALUES
+('ACC-0001', '2021001', 'Juan Pérez Ramos',     'Ingeniería Civil',               'Uso de Computadora', 'PC-04',      '2', '19/11/2026 09:00', 'En Sesión', 'En curso'),
+('ACC-0002', '2022001', 'Mariana Tovar Méndez', 'Ingeniería Industrial',          'Consulta en Sala',   'N/A (Sala)', '0', '19/11/2026 09:30', 'En Sesión', 'En curso'),
+('ACC-0003', '2023001', 'Sofía Mendoza Ríos',   'Lic. en Negocios y Tecnologías', 'Uso de Computadora', 'PC-07',      '1', '19/11/2026 10:00', 'En Sesión', 'En curso');
 GO
 
 INSERT INTO Cuentas (Usuario, Password, Nombre, Rol) VALUES

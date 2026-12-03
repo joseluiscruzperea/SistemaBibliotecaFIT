@@ -91,8 +91,44 @@
     -fx-border-width: 1;
     -fx-border-radius: 14;
     -fx-background-radius: 14;
-    -fx-padding: 22 20 22 20;
+    -fx-padding: 16 18 16 18;
     -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.07), 12, 0, 0, 4);
+}
+
+.card-acceso-rapido {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #4f46e5;
+    -fx-border-width: 1 1 1 5;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 16 20 16 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(79, 70, 229, 0.12), 14, 0, 0, 4);
+}
+
+.banner-alumno-activo {
+    -fx-background-color: #ecfdf5;
+    -fx-border-color: #6ee7b7;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14 10 14;
+}
+
+.input-matricula-grande {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #94a3b8;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 9 14 9 14;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.input-matricula-grande:focused {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #4f46e5;
+    -fx-border-width: 2;
 }
 
 .card-modulo:hover {
